@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 class Node {
@@ -103,6 +104,38 @@ public:
         updateTail();
     }
 
+    // Merge sort by relinking nodes: O(n log n), the best general sort for linked lists
+    void mergeSort() {
+        head = mergeSort(head);
+        updateTail();
+    }
+
+    // Quick sort by splitting nodes into less / equal / greater lists around the head as pivot
+    void quickSort() {
+        head = quickSort(head);
+        updateTail();
+    }
+
+    // Counting sort (non-negative values) by counting each value and rewriting node data
+    void countSort() {
+        if (!head) return;
+
+        int maxVal = getMaxValue();
+        int* count = new int[maxVal + 1]();
+        for (Node* curr = head; curr; curr = curr->next) {
+            count[curr->data]++;
+        }
+
+        Node* curr = head;
+        for (int val = 0; val <= maxVal; val++) {
+            while (count[val]-- > 0) {
+                curr->data = val;
+                curr = curr->next;
+            }
+        }
+        delete[] count;
+    }
+
     // Radix sort (non-negative values) using one bucket list per digit
     void radixSort() {
         if (!head || !head->next) return;
@@ -115,6 +148,86 @@ public:
     }
 
 private:
+    // Returns the last node of the first half (slow / fast pointers)
+    Node* getMiddle(Node* node) {
+        Node* slow = node;
+        Node* fast = node->next;
+        while (fast && fast->next) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+        return slow;
+    }
+
+    // Merges two sorted lists into one sorted list
+    Node* mergeLists(Node* a, Node* b) {
+        Node dummy(0);
+        Node* tailPtr = &dummy;
+
+        while (a && b) {
+            if (a->data <= b->data) {
+                tailPtr->next = a;
+                a = a->next;
+            } else {
+                tailPtr->next = b;
+                b = b->next;
+            }
+            tailPtr = tailPtr->next;
+        }
+        tailPtr->next = a ? a : b;
+        return dummy.next;
+    }
+
+    // Splits the list at the middle, sorts both halves and merges them
+    Node* mergeSort(Node* node) {
+        if (!node || !node->next) return node;
+
+        Node* middle = getMiddle(node);
+        Node* right = middle->next;
+        middle->next = nullptr;
+
+        return mergeLists(mergeSort(node), mergeSort(right));
+    }
+
+    // Appends node to the list given by (first, last)
+    void append(Node*& first, Node*& last, Node* node) {
+        node->next = nullptr;
+        if (!first) first = last = node;
+        else {
+            last->next = node;
+            last = node;
+        }
+    }
+
+    // Partitions around the first node, sorts the less and greater parts, then joins all three
+    Node* quickSort(Node* node) {
+        if (!node || !node->next) return node;
+
+        int pivot = node->data;
+        Node *lessHead = nullptr, *lessTail = nullptr;
+        Node *equalHead = nullptr, *equalTail = nullptr;
+        Node *greaterHead = nullptr, *greaterTail = nullptr;
+
+        while (node) {
+            Node* next = node->next;
+            if (node->data < pivot) append(lessHead, lessTail, node);
+            else if (node->data == pivot) append(equalHead, equalTail, node);
+            else append(greaterHead, greaterTail, node);
+            node = next;
+        }
+
+        lessHead = quickSort(lessHead);
+        greaterHead = quickSort(greaterHead);
+
+        equalTail->next = greaterHead;
+        if (!lessHead) return equalHead;
+
+        Node* lessLast = lessHead;
+        while (lessLast->next) lessLast = lessLast->next;
+        lessLast->next = equalHead;
+        return lessHead;
+    }
+
     int getMaxValue() {
         int maxVal = head->data;
         for (Node* temp = head; temp; temp = temp->next) {
@@ -160,32 +273,29 @@ private:
     }
 };
 
+// Builds a fresh list from the same input, sorts it with the given method and prints it
+void runSort(const string& name, void (List::*sortMethod)()) {
+    List list;
+    for (int x : {170, 45, 75, 90, 802, 24, 2, 66, 45}) list.insert(x);
+
+    (list.*sortMethod)();
+    cout << name << ": ";
+    list.display();
+}
+
 int main() {
-    List l1;
-    for (int x : {9, 6, 1, 2, 3}) l1.insert(x);
-    cout << "Original: ";
-    l1.display();
-    l1.insertionSort();
-    cout << "Insertion sort: ";
-    l1.display();
+    List original;
+    for (int x : {170, 45, 75, 90, 802, 24, 2, 66, 45}) original.insert(x);
+    cout << "Original      : ";
+    original.display();
 
-    List l2;
-    for (int x : {5, 4, 3, 2, 1}) l2.insert(x);
-    l2.bubbleSort();
-    cout << "Bubble sort: ";
-    l2.display();
-
-    List l3;
-    for (int x : {7, 3, 9, 1}) l3.insert(x);
-    l3.selectionSort();
-    cout << "Selection sort: ";
-    l3.display();
-
-    List l4;
-    for (int x : {170, 45, 75, 90, 802, 24, 2, 66}) l4.insert(x);
-    l4.radixSort();
-    cout << "Radix sort: ";
-    l4.display();
+    runSort("Bubble sort   ", &List::bubbleSort);
+    runSort("Selection sort", &List::selectionSort);
+    runSort("Insertion sort", &List::insertionSort);
+    runSort("Merge sort    ", &List::mergeSort);
+    runSort("Quick sort    ", &List::quickSort);
+    runSort("Counting sort ", &List::countSort);
+    runSort("Radix sort    ", &List::radixSort);
 
     return 0;
 }
