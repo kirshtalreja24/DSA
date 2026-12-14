@@ -6,7 +6,7 @@ Clean, runnable C++ implementations of common data structures and algorithms, or
 
 | Folder | What's inside |
 |---|---|
-| [Basics](Basics) | Star patterns, Kadane's algorithm, fixed-size sliding window, time complexity notes |
+| [Basics](Basics) | Arrays: Two Sum, stock buy/sell, Kadane's, sliding window, prefix sums, Dutch flag, 3Sum, merge intervals, trapping rain water, matrix spiral/rotation, patterns |
 | [Math](Math) | Prime factorization, Sieve of Eratosthenes, GCD, modular exponentiation |
 | [Recursion](Recursion) | Array reversal, palindrome check, subsequences with a given sum, binary strings, grid paths |
 | [Backtracking](Backtracking) | Subsets, permutations, N-Queens, Sudoku solver |
