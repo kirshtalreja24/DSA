@@ -8,7 +8,7 @@ Clean, runnable C++ implementations of common data structures and algorithms, or
 |---|---|
 | [Basics](Basics) | Arrays: Two Sum, stock buy/sell, Kadane's, sliding window, prefix sums, Dutch flag, 3Sum, merge intervals, trapping rain water, matrix spiral/rotation, patterns |
 | [Math](Math) | Sieve, prime factorization, GCD/LCM, fast power, nCr mod p, Sqrt(x), reverse integer, happy number, Excel columns, bit manipulation (Single Number, counting bits, power of two) |
-| [Recursion](Recursion) | Array reversal, palindrome check, subsequences with a given sum, binary strings, grid paths |
+| [Recursion](Recursion) | Tower of Hanoi, generate parentheses, phone letter combinations, Josephus problem, K-th symbol in grammar, subsequences with a given sum, binary strings, grid paths |
 | [Backtracking](Backtracking) | Subsets, permutations, N-Queens, Sudoku solver |
 | [Searching](Searching) | Binary search, lower/upper bound, search in a rotated array, interpolation search |
 | [Sorting](Sorting) | Selection, bubble, insertion, merge, quick, shell, counting and radix sort, plus sorting a linked list |
