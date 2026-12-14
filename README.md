@@ -12,7 +12,7 @@ Clean, runnable C++ implementations of common data structures and algorithms, or
 | [Backtracking](Backtracking) | Subsets I/II, permutations I/II, combination sum I/II, N-Queens, Sudoku solver, word search, rat in a maze, palindrome partitioning, M-coloring |
 | [Searching](Searching) | Binary search, lower/upper bound, rotated array, first/last position, peak element, 2D matrix, binary search on answer (Koko, aggressive cows, book allocation), median of two sorted arrays |
 | [Sorting](Sorting) | Selection, bubble, insertion, merge, quick, shell, counting and radix sort on arrays; bubble, selection, insertion, merge, quick, counting and radix sort on linked lists; merge sorted array, kth largest (quickselect), count inversions, reverse pairs, largest number, sort by frequency |
-| [Strings](Strings) | Brute-force and KMP pattern searching |
+| [Strings](Strings) | Pattern searching (brute force, KMP, Rabin-Karp, Z-algorithm), anagrams, palindromes, longest substring without repeats, minimum window substring, longest common prefix, atoi, Roman to integer |
 | [Linked_List](Linked_List) | Singly, doubly and doubly circular linked lists, palindrome check, sorted reservation list |
 | [Stack](Stack) | Array stack, next greater/smaller element, valid parentheses, stack recursion, infix to postfix/prefix |
 | [Queue](Queue) | Array queue, circular queue, queue reversal, first non-repeating character |
