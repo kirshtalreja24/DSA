@@ -17,7 +17,7 @@ Clean, runnable C++ implementations of common data structures and algorithms, or
 | [Stack](Stack) | Array stack, min stack, stack using queues, next greater/smaller element, valid parentheses, infix to postfix/prefix, evaluate RPN, largest rectangle in histogram, daily temperatures, stock span, asteroid collision, remove K digits |
 | [Queue](Queue) | Array queue, circular queue, circular deque, queue using stacks, queue reversal, sliding window maximum (deque), rotting oranges (BFS), first negative in every window, first non-repeating character, gas station, recent calls, binary numbers |
 | [Hashing](Hashing) | Separate chaining, linear probing, double hashing, rehashing; contains duplicate, longest consecutive sequence, top K frequent, isomorphic strings, longest subarray with sum K, subarrays with XOR K, 4Sum II |
-| [Heap](Heap) | Max/min heap, heapify, delete by value, heap sort |
+| [Heap](Heap) | Max/min heap, heapify, delete by value, heap sort, kth largest in a stream, merge K sorted lists, median from data stream, K closest points, task scheduler, last stone weight, reorganize string, kth smallest in sorted matrix |
 | [Trees](Trees) | Traversals (recursive and iterative), tree properties, tree construction, BST operations, AVL tree |
 | [Graphs](Graphs) | BFS/DFS, cycle detection, topological sort, Dijkstra, Bellman-Ford, Prim, Kruskal, DSU, bridges, articulation points, Kosaraju's SCC |
 | [Dynamic_Programming](Dynamic_Programming) | Fibonacci with recursion, memoization and tabulation |
