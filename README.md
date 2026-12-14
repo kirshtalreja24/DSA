@@ -1,6 +1,36 @@
 # Data Structures and Algorithms in C++
 
-Clean, runnable C++ implementations of common data structures and algorithms, organized by topic. Every file has its own `main()` with an example, so you can compile and run any file on its own.
+Clean, runnable C++ implementations of common data structures and algorithms, plus 160+ classic interview problems from LeetCode, GeeksforGeeks and other sources, organized by topic. Every file has its own `main()`, so you can compile and run any file on its own.
+
+## How each problem file is organized
+
+Every problem file starts with a comment block that you can read without opening the problem online:
+
+- **Title and source**, e.g. `Two Sum (LeetCode 1)`
+- **Full problem statement**, including rules, notes and follow-ups
+- **Constraints**, the input limits from the original problem
+- **4-6 examples** with `Input`, `Output` and a short `Explanation`, covering edge cases such as empty input, a single element, negatives, duplicates, overflow and "no answer"
+
+Below that is the solution, with a one-line comment above each function giving the idea and its time complexity. `main()` runs every example from the header and prints exactly the outputs listed there, so you can check your own solution against the same cases.
+
+```cpp
+/*
+    Two Sum (LeetCode 1)
+
+    Given an array of integers nums and an integer target, return the indices
+    of the two numbers such that they add up to target.
+    ...
+    Constraints:
+        2 <= nums.length <= 10^4
+        -10^9 <= nums[i] <= 10^9
+    ...
+    Input:  nums = [2, 7, 11, 15], target = 9
+    Output: [0, 1]
+    Explanation: nums[0] + nums[1] = 2 + 7 = 9.
+*/
+```
+
+Files about a technique rather than a single problem (sorting algorithms, heap, BST and graph basics, STL demos) show each operation on sample data instead.
 
 ## Topics
 
@@ -31,5 +61,7 @@ You need a C++14 (or newer) compiler, such as g++.
 g++ -std=c++14 Sorting/Sorting_Algorithms.cpp -o sorting
 ./sorting
 ```
+
+All files compile with `g++ -std=c++14 -Wall -Wextra` with no warnings. A few use GCC builtins (`__builtin_popcount`, `__gcd`), so use g++ or clang rather than MSVC.
 
 A few programs are interactive and read input from the keyboard: `Linked_List/Palindrome_Linked_List.cpp`, `Linked_List/Airline_Reservation_Sorted_List.cpp` and `Trees/BST_Insert_Search_Menu.cpp`.
