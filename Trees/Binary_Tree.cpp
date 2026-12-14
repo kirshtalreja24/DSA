@@ -3,6 +3,9 @@
 #include <stack>
 #include <queue>
 #include <climits>
+#include <map>
+#include <utility>
+#include <algorithm>
 using namespace std;
 
 class Node {
@@ -191,6 +194,150 @@ int maxDepthIterative(Node* root) {
     return depth;
 }
 
+int countNodes(Node* root) {
+    if (root == nullptr) return 0;
+    return 1 + countNodes(root->left) + countNodes(root->right);
+}
+
+int sumOfNodes(Node* root) {
+    if (root == nullptr) return 0;
+    return root->data + sumOfNodes(root->left) + sumOfNodes(root->right);
+}
+
+int findMax(Node* root) {
+    if (root == nullptr) return INT_MIN;
+    return max(root->data, max(findMax(root->left), findMax(root->right)));
+}
+
+int findMin(Node* root) {
+    if (root == nullptr) return INT_MAX;
+    return min(root->data, min(findMin(root->left), findMin(root->right)));
+}
+
+// Searches every node, since a plain binary tree has no ordering
+bool search(Node* root, int key) {
+    if (root == nullptr) return false;
+    if (root->data == key) return true;
+    return search(root->left, key) || search(root->right, key);
+}
+
+// Swaps the left and right child of every node (LeetCode 226, Invert Binary Tree)
+void mirror(Node* root) {
+    if (root == nullptr) return;
+    swap(root->left, root->right);
+    mirror(root->left);
+    mirror(root->right);
+}
+
+// Inorder in O(1) extra space: temporarily links each inorder predecessor back to its node
+void morrisInorder(Node* root) {
+    Node* curr = root;
+    while (curr) {
+        if (curr->left == nullptr) {
+            cout << curr->data << " ";
+            curr = curr->right;
+            continue;
+        }
+
+        Node* pred = curr->left;
+        while (pred->right && pred->right != curr) pred = pred->right;
+
+        if (pred->right == nullptr) {
+            pred->right = curr;
+            curr = curr->left;
+        } else {
+            pred->right = nullptr;
+            cout << curr->data << " ";
+            curr = curr->right;
+        }
+    }
+}
+
+// First node of every level
+void leftView(Node* root) {
+    if (root == nullptr) return;
+
+    queue<Node*> q;
+    q.push(root);
+    while (!q.empty()) {
+        int levelSize = q.size();
+        for (int i = 0; i < levelSize; i++) {
+            Node* temp = q.front();
+            q.pop();
+            if (i == 0) cout << temp->data << " ";
+            if (temp->left) q.push(temp->left);
+            if (temp->right) q.push(temp->right);
+        }
+    }
+}
+
+// Level order with horizontal distances (root 0, left -1, right +1).
+// Top view keeps the first node seen at each distance, bottom view the last one
+void topAndBottomView(Node* root, bool top) {
+    if (root == nullptr) return;
+
+    map<int, int> view;
+    queue<pair<Node*, int>> q;
+    q.push({root, 0});
+    while (!q.empty()) {
+        Node* node = q.front().first;
+        int hd = q.front().second;
+        q.pop();
+
+        if (!top || !view.count(hd)) view[hd] = node->data;
+        if (node->left) q.push({node->left, hd - 1});
+        if (node->right) q.push({node->right, hd + 1});
+    }
+
+    for (auto& entry : view) cout << entry.second << " ";
+}
+
+bool isLeaf(Node* node) {
+    return node->left == nullptr && node->right == nullptr;
+}
+
+void addLeaves(Node* root, vector<int>& result) {
+    if (root == nullptr) return;
+    if (isLeaf(root)) {
+        result.push_back(root->data);
+        return;
+    }
+    addLeaves(root->left, result);
+    addLeaves(root->right, result);
+}
+
+// Anticlockwise boundary: root, left boundary, leaves, then right boundary from bottom to top
+vector<int> boundaryTraversal(Node* root) {
+    vector<int> result;
+    if (root == nullptr) return result;
+    if (!isLeaf(root)) result.push_back(root->data);
+
+    for (Node* curr = root->left; curr; curr = curr->left ? curr->left : curr->right) {
+        if (!isLeaf(curr)) result.push_back(curr->data);
+    }
+
+    addLeaves(root, result);
+
+    vector<int> rightPart;
+    for (Node* curr = root->right; curr; curr = curr->right ? curr->right : curr->left) {
+        if (!isLeaf(curr)) rightPart.push_back(curr->data);
+    }
+    result.insert(result.end(), rightPart.rbegin(), rightPart.rend());
+    return result;
+}
+
+// Fills path with the nodes from the root to key; returns false if key is not in the tree
+bool rootToNodePath(Node* root, int key, vector<int>& path) {
+    if (root == nullptr) return false;
+
+    path.push_back(root->data);
+    if (root->data == key) return true;
+    if (rootToNodePath(root->left, key, path) || rootToNodePath(root->right, key, path)) return true;
+
+    path.pop_back();
+    return false;
+}
+
 // Every node has 0 or 2 children
 bool isFullTree(Node* root) {
     if (root == nullptr) return true;
@@ -246,6 +393,25 @@ bool isValidBST(Node* root, long long minVal = LLONG_MIN, long long maxVal = LLO
     if (root == nullptr) return true;
     if (root->data <= minVal || root->data >= maxVal) return false;
     return isValidBST(root->left, minVal, root->data) && isValidBST(root->right, root->data, maxVal);
+}
+
+// Goes left or right by comparing with the key: O(h)
+bool searchBST(Node* root, int key) {
+    while (root && root->data != key) {
+        root = (key < root->data) ? root->left : root->right;
+    }
+    return root != nullptr;
+}
+
+// The minimum of a BST is its leftmost node, the maximum its rightmost node
+int minBST(Node* root) {
+    while (root->left) root = root->left;
+    return root->data;
+}
+
+int maxBST(Node* root) {
+    while (root->right) root = root->right;
+    return root->data;
 }
 
 // Inserts a key into a BST iteratively
@@ -359,6 +525,37 @@ int main() {
     cout << "\nPostorder (iterative): ";
     postorderIterative(root);
     cout << endl;
+
+    cout << "Morris inorder: ";
+    morrisInorder(root);
+    cout << endl;
+
+    cout << "Left view: ";
+    leftView(root);
+    cout << "\nTop view: ";
+    topAndBottomView(root, true);
+    cout << "\nBottom view: ";
+    topAndBottomView(root, false);
+    cout << "\nBoundary: ";
+    for (int x : boundaryTraversal(root)) cout << x << " ";
+    cout << endl;
+
+    vector<int> path;
+    rootToNodePath(root, 6, path);
+    cout << "Path to 6: ";
+    for (int x : path) cout << x << " ";
+    cout << endl;
+
+    cout << "Nodes: " << countNodes(root) << ", sum: " << sumOfNodes(root) << endl;
+    cout << "Max: " << findMax(root) << ", min: " << findMin(root) << endl;
+    cout << "Contains 12? " << (search(root, 12) ? "Yes" : "No") << endl;
+    cout << "BST search 13? " << (searchBST(root, 13) ? "Yes" : "No") << endl;
+    cout << "BST min: " << minBST(root) << ", BST max: " << maxBST(root) << endl;
+
+    mirror(root);
+    cout << "Mirror (level order):\n";
+    levelOrder(root);
+    mirror(root);
 
     cout << "Leaf nodes: " << countLeafNodes(root) << endl;
     cout << "Max depth: " << maxDepth(root) << " (iterative: " << maxDepthIterative(root) << ")" << endl;

@@ -116,6 +116,21 @@ Node* deleteNode(Node* root, int key) {
     return rebalance(root);
 }
 
+// Standard BST search, O(log n) because the tree stays balanced
+bool search(Node* root, int key) {
+    while (root && root->data != key) {
+        root = (key < root->data) ? root->left : root->right;
+    }
+    return root != nullptr;
+}
+
+void inorder(Node* root) {
+    if (root == nullptr) return;
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
+
 void preorder(Node* root) {
     if (root == nullptr) return;
     cout << root->data << " ";
@@ -140,6 +155,11 @@ int main() {
     cout << "Preorder: ";
     preorder(root);
     cout << endl;
+
+    cout << "Inorder: ";
+    inorder(root);
+    cout << "\nHeight: " << getHeight(root) << endl;
+    cout << "Search 70: " << (search(root, 70) ? "found" : "not found") << endl;
 
     root = deleteNode(root, 100);
     cout << "After deleting 100: ";
