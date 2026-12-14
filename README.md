@@ -19,7 +19,7 @@ Clean, runnable C++ implementations of common data structures and algorithms, or
 | [Hashing](Hashing) | Separate chaining, linear probing, double hashing, rehashing; contains duplicate, longest consecutive sequence, top K frequent, isomorphic strings, longest subarray with sum K, subarrays with XOR K, 4Sum II |
 | [Heap](Heap) | Max/min heap, heapify, delete by value, heap sort, kth largest in a stream, merge K sorted lists, median from data stream, K closest points, task scheduler, last stone weight, reorganize string, kth smallest in sorted matrix |
 | [Trees](Trees) | Traversals (recursive, iterative, Morris, zigzag, vertical, boundary), left/right/top/bottom views, tree properties, tree construction, serialize/deserialize, diameter, balanced check, same/symmetric tree, LCA, path sum, maximum path sum, BST operations, AVL tree |
-| [Graphs](Graphs) | BFS/DFS, cycle detection, topological sort, Dijkstra, Bellman-Ford, Prim, Kruskal, DSU, bridges, articulation points, Kosaraju's SCC |
+| [Graphs](Graphs) | BFS/DFS, bipartite check, cycle detection, topological sort, shortest paths (Dijkstra, Bellman-Ford, Floyd-Warshall, 0-1 BFS, DAG), MST (Prim, Kruskal, Boruvka), DSU, bridges, articulation points, SCC (Kosaraju, Tarjan), Euler path (Hierholzer); islands, flood fill, clone graph, course schedule, word ladder, network delay, cheapest flights, provinces, surrounded regions, 01 matrix, min cost to connect points, minimum effort path, redundant connection, alien dictionary |
 | [Dynamic_Programming](Dynamic_Programming) | Fibonacci with recursion, memoization and tabulation |
 | [STL](STL) | STL containers, lambda functions, custom comparators |
 

@@ -140,6 +140,51 @@ vector<vector<int>> kosarajuSCC(int V, const vector<vector<int>>& edges) {
     return components;
 }
 
+void tarjanDFS(int node, int& timer, const vector<vector<int>>& adj, vector<int>& tin, vector<int>& low,
+               vector<bool>& onStack, stack<int>& st, vector<vector<int>>& components) {
+    tin[node] = low[node] = timer++;
+    st.push(node);
+    onStack[node] = true;
+
+    for (int next : adj[node]) {
+        if (tin[next] == -1) {
+            tarjanDFS(next, timer, adj, tin, low, onStack, st, components);
+            low[node] = min(low[node], low[next]);
+        } else if (onStack[next]) {
+            low[node] = min(low[node], tin[next]);
+        }
+    }
+
+    // node is the root of an SCC: everything above it on the stack belongs to that SCC
+    if (low[node] == tin[node]) {
+        vector<int> component;
+        while (true) {
+            int top = st.top();
+            st.pop();
+            onStack[top] = false;
+            component.push_back(top);
+            if (top == node) break;
+        }
+        components.push_back(component);
+    }
+}
+
+// Tarjan's algorithm: finds every SCC in a single DFS using tin/low values and a stack
+vector<vector<int>> tarjanSCC(int V, const vector<vector<int>>& edges) {
+    vector<vector<int>> adj(V);
+    for (auto& e : edges) adj[e[0]].push_back(e[1]);
+
+    vector<int> tin(V, -1), low(V, 0);
+    vector<bool> onStack(V, false);
+    stack<int> st;
+    vector<vector<int>> components;
+    int timer = 0;
+    for (int i = 0; i < V; i++) {
+        if (tin[i] == -1) tarjanDFS(i, timer, adj, tin, low, onStack, st, components);
+    }
+    return components;
+}
+
 int main() {
     int V = 7;
     vector<vector<int>> edges = {{0, 1}, {0, 2}, {0, 3}, {2, 3}, {2, 4}, {2, 5}, {4, 6}, {5, 6}};
@@ -157,6 +202,14 @@ int main() {
     vector<vector<int>> scc = kosarajuSCC(8, directed);
     cout << "\nStrongly connected components: " << scc.size() << endl;
     for (auto& component : scc) {
+        cout << "  ";
+        for (int node : component) cout << node << " ";
+        cout << endl;
+    }
+
+    vector<vector<int>> tarjan = tarjanSCC(8, directed);
+    cout << "Strongly connected components (Tarjan): " << tarjan.size() << endl;
+    for (auto& component : tarjan) {
         cout << "  ";
         for (int node : component) cout << node << " ";
         cout << endl;
