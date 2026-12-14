@@ -15,7 +15,7 @@ Clean, runnable C++ implementations of common data structures and algorithms, or
 | [Strings](Strings) | Pattern searching (brute force, KMP, Rabin-Karp, Z-algorithm), anagrams, palindromes, longest substring without repeats, minimum window substring, longest common prefix, atoi, Roman to integer |
 | [Linked_List](Linked_List) | Singly, doubly and doubly circular linked lists, reverse, middle, cycle detection, merge two lists, remove nth from end, intersection, add two numbers, reverse in k-groups, rotate, odd-even, copy with random pointer, LRU cache, palindrome check |
 | [Stack](Stack) | Array stack, min stack, stack using queues, next greater/smaller element, valid parentheses, infix to postfix/prefix, evaluate RPN, largest rectangle in histogram, daily temperatures, stock span, asteroid collision, remove K digits |
-| [Queue](Queue) | Array queue, circular queue, queue reversal, first non-repeating character |
+| [Queue](Queue) | Array queue, circular queue, circular deque, queue using stacks, queue reversal, sliding window maximum (deque), rotting oranges (BFS), first negative in every window, first non-repeating character, gas station, recent calls, binary numbers |
 | [Hashing](Hashing) | Separate chaining, linear probing, double hashing, rehashing |
 | [Heap](Heap) | Max/min heap, heapify, delete by value, heap sort |
 | [Trees](Trees) | Traversals (recursive and iterative), tree properties, tree construction, BST operations, AVL tree |
