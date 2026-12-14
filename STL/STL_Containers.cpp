@@ -6,6 +6,10 @@
 #include <stack>
 #include <queue>
 #include <string>
+#include <deque>
+#include <list>
+#include <unordered_set>
+#include <tuple>
 using namespace std;
 
 void vectorsAndPairs() {
@@ -24,6 +28,28 @@ void vectorsAndPairs() {
     for (vector<pair<int, string>>::iterator it = people.begin(); it != people.end(); ++it) {
         cout << it->first << " " << it->second << endl;
     }
+
+    cout << "\n--- vector operations ---\n";
+
+    vector<int> v = {10, 20, 30};
+    v.insert(v.begin() + 1, 15);
+    v.erase(v.begin());
+    v.emplace_back(40);
+    cout << "front " << v.front() << ", back " << v.back() << ", size " << v.size() << endl;
+    v.pop_back();
+    v.resize(5, 0);
+    for (int x : v) cout << x << " ";
+    cout << endl;
+
+    cout << "\n--- tuple ---\n";
+
+    tuple<int, string, double> t = make_tuple(1, "Ali", 3.5);
+    cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << endl;
+    int id;
+    string name;
+    double gpa;
+    tie(id, name, gpa) = t;
+    cout << name << " has id " << id << endl;
 }
 
 void maps() {
@@ -86,6 +112,21 @@ void sets() {
     ms.erase("gfh");
     for (auto& value : ms) cout << value << " ";
     cout << endl;
+
+    cout << "\n--- lower_bound / upper_bound on a set ---\n";
+
+    set<int> nums = {10, 20, 30, 40};
+    cout << "first >= 25: " << *nums.lower_bound(25) << endl;
+    cout << "first > 30: " << *nums.upper_bound(30) << endl;
+    cout << "count of 20: " << nums.count(20) << endl;
+
+    cout << "\n--- unordered_set (unique, no order, O(1) average lookup) ---\n";
+
+    unordered_set<int> seen;
+    for (int x : {4, 1, 4, 2, 1}) {
+        if (!seen.insert(x).second) cout << x << " is a duplicate" << endl;
+    }
+    cout << "size: " << seen.size() << endl;
 }
 
 void stacksAndQueues() {
@@ -122,10 +163,33 @@ void stacksAndQueues() {
     cout << "Max on top: " << maxHeap.top() << ", min on top: " << minHeap.top() << endl;
 }
 
+void dequesAndLists() {
+    cout << "\n--- deque (fast insert/remove at both ends) ---\n";
+
+    deque<int> dq = {2, 3};
+    dq.push_front(1);
+    dq.push_back(4);
+    dq.pop_front();
+    for (int x : dq) cout << x << " ";
+    cout << "| dq[1] = " << dq[1] << endl;
+
+    cout << "\n--- list (doubly linked list) ---\n";
+
+    list<int> ls = {3, 1, 2};
+    ls.push_front(0);
+    ls.push_back(5);
+    ls.remove(1);
+    ls.sort();
+    ls.reverse();
+    for (int x : ls) cout << x << " ";
+    cout << endl;
+}
+
 int main() {
     vectorsAndPairs();
     maps();
     sets();
     stacksAndQueues();
+    dequesAndLists();
     return 0;
 }
