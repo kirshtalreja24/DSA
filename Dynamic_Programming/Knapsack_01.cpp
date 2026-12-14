@@ -1,12 +1,42 @@
 /*
-    0/1 Knapsack
+    0/1 Knapsack (GeeksforGeeks)
 
-    Each item has a weight and a value and can be taken at most once. Return the
-    maximum total value that fits in a knapsack of capacity W.
+    You are given n items. Item i has a weight wt[i] and a value val[i]. You
+    are also given a knapsack of capacity W. Put items into the knapsack so
+    that the sum of their weights is at most W and the sum of their values is
+    as large as possible. Return that maximum total value.
+
+    Each item is either taken completely or not taken at all (it cannot be
+    broken into parts), and each item can be taken at most once, hence "0/1".
+
+    Constraints:
+        2 <= val.size() = wt.size() <= 10^3
+        1 <= W <= 10^3
+        1 <= val[i] <= 10^3
+        1 <= wt[i] <= 10^3
+
+    The program prints the memoized answer followed by the tabulation and the
+    1D answers in brackets; all three are always equal.
 
     Input:  values = [60, 100, 120], weights = [10, 20, 30], W = 50
     Output: 220
-    (items 2 and 3)
+    Explanation: take items 2 and 3 (weight 20 + 30 = 50, value 100 + 120).
+
+    Input:  values = [1, 2, 3], weights = [4, 5, 1], W = 4
+    Output: 3
+    Explanation: only item 1 (weight 4) or item 3 (weight 1) fits; item 3 is worth more.
+
+    Input:  values = [1, 2, 3], weights = [4, 5, 6], W = 3
+    Output: 0
+    Explanation: every item is heavier than the knapsack.
+
+    Input:  values = [10, 40, 30, 50], weights = [5, 4, 6, 3], W = 10
+    Output: 90
+    Explanation: take items 2 and 4 (weight 4 + 3 = 7, value 40 + 50).
+
+    Input:  values = [5, 7], weights = [3, 3], W = 6
+    Output: 12
+    Explanation: both items fit exactly.
 */
 
 #include <iostream>
@@ -49,13 +79,15 @@ int knapsack1D(const vector<int>& val, const vector<int>& wt, int W) {
 }
 
 int main() {
-    vector<int> val = {60, 100, 120};
-    vector<int> wt = {10, 20, 30};
-    int W = 50;
+    vector<vector<int>> vals = {{60, 100, 120}, {1, 2, 3}, {1, 2, 3}, {10, 40, 30, 50}, {5, 7}};
+    vector<vector<int>> wts = {{10, 20, 30}, {4, 5, 1}, {4, 5, 6}, {5, 4, 6, 3}, {3, 3}};
+    vector<int> caps = {50, 4, 3, 10, 6};
 
-    vector<vector<int>> memo(val.size(), vector<int>(W + 1, -1));
-    cout << knapsackMemo(val, wt, 0, W, memo) << endl;
-    cout << knapsackTable(val, wt, W) << endl;
-    cout << knapsack1D(val, wt, W) << endl;
+    for (int t = 0; t < (int)caps.size(); t++) {
+        vector<vector<int>> memo(vals[t].size(), vector<int>(caps[t] + 1, -1));
+        cout << knapsackMemo(vals[t], wts[t], 0, caps[t], memo)
+             << " (table: " << knapsackTable(vals[t], wts[t], caps[t])
+             << ", 1D: " << knapsack1D(vals[t], wts[t], caps[t]) << ")" << endl;
+    }
     return 0;
 }

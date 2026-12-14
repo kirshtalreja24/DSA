@@ -1,15 +1,38 @@
 /*
     Odd Even Linked List (LeetCode 328)
 
-    Group all nodes at odd positions first, followed by the nodes at even
-    positions (positions are 1-based, not values). Keep the relative order inside
-    each group. Use O(1) extra space.
+    Given the head of a singly linked list, group all the nodes with odd
+    indices together followed by the nodes with even indices, and return the
+    reordered list.
+
+    The first node is considered odd, the second node is even, and so on
+    (positions, not values). The relative order inside both the odd and the
+    even groups should remain as it was in the input.
+
+    You must solve the problem in O(1) extra space and O(n) time.
+
+    Constraints:
+      - The number of nodes in the list is in the range [0, 10^4].
+      - -10^6 <= Node.val <= 10^6
 
     Input:  head = [1, 2, 3, 4, 5]
     Output: [1, 3, 5, 2, 4]
 
     Input:  head = [2, 1, 3, 5, 6, 4, 7]
     Output: [2, 3, 6, 7, 1, 5, 4]
+    Explanation: positions 1, 3, 5, 7 hold 2, 3, 6, 7; positions 2, 4, 6 hold 1, 5, 4
+
+    Input:  head = []
+    Output: []
+
+    Input:  head = [1]
+    Output: [1]
+
+    Input:  head = [1, 2]
+    Output: [1, 2]
+
+    Input:  head = [1, 2, 3, 4]
+    Output: [1, 3, 2, 4]
 */
 
 #include <iostream>
@@ -33,8 +56,9 @@ ListNode* build(const vector<int>& values) {
 }
 
 void print(ListNode* head) {
-    for (; head; head = head->next) cout << head->val << " ";
-    cout << endl;
+    cout << "[";
+    for (; head; head = head->next) cout << head->val << (head->next ? ", " : "");
+    cout << "]" << endl;
 }
 
 void freeList(ListNode* head) {
@@ -70,7 +94,23 @@ int main() {
     ListNode* b = oddEvenList(build({2, 1, 3, 5, 6, 4, 7}));
     print(b);
 
+    ListNode* c = oddEvenList(build({}));
+    print(c);
+
+    ListNode* d = oddEvenList(build({1}));
+    print(d);
+
+    ListNode* e = oddEvenList(build({1, 2}));
+    print(e);
+
+    ListNode* f = oddEvenList(build({1, 2, 3, 4}));
+    print(f);
+
     freeList(a);
     freeList(b);
+    freeList(c);
+    freeList(d);
+    freeList(e);
+    freeList(f);
     return 0;
 }

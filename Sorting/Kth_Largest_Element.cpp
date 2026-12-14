@@ -1,14 +1,37 @@
 /*
     Kth Largest Element in an Array (LeetCode 215)
 
-    Return the kth largest element in the array (in sorted order, not the kth
-    distinct element).
+    Given an integer array nums and an integer k, return the kth largest element
+    in the array.
+
+    Note that it is the kth largest element in sorted order, not the kth
+    distinct element. Duplicates count as separate elements.
+
+    Can you solve it without sorting?
+
+    Constraints:
+    1 <= k <= nums.length <= 10^5
+    -10^4 <= nums[i] <= 10^4
 
     Input:  nums = [3, 2, 1, 5, 6, 4], k = 2
     Output: 5
 
     Input:  nums = [3, 2, 3, 1, 2, 4, 5, 5, 6], k = 4
     Output: 4
+    Explanation: sorted descending it is [6, 5, 5, 4, ...], so the 4th is 4.
+
+    Input:  nums = [1], k = 1
+    Output: 1
+
+    Input:  nums = [7, 7, 7, 7], k = 2
+    Output: 7
+
+    Input:  nums = [-1, -5, -3], k = 3
+    Output: -5
+    Explanation: with k = n the answer is the smallest element.
+
+    Input:  nums = [5, 4, 3, 2, 1], k = 5
+    Output: 1
 */
 
 #include <iostream>
@@ -56,10 +79,19 @@ int kthLargestQuickselect(vector<int> nums, int k) {
 }
 
 int main() {
-    vector<int> a = {3, 2, 1, 5, 6, 4};
-    vector<int> b = {3, 2, 3, 1, 2, 4, 5, 5, 6};
+    vector<pair<vector<int>, int>> tests = {
+        {{3, 2, 1, 5, 6, 4}, 2},
+        {{3, 2, 3, 1, 2, 4, 5, 5, 6}, 4},
+        {{1}, 1},
+        {{7, 7, 7, 7}, 2},
+        {{-1, -5, -3}, 3},
+        {{5, 4, 3, 2, 1}, 5}
+    };
 
-    cout << kthLargestHeap(a, 2) << " " << kthLargestQuickselect(a, 2) << endl;
-    cout << kthLargestHeap(b, 4) << " " << kthLargestQuickselect(b, 4) << endl;
+    for (const auto& t : tests) {
+        int ans = kthLargestHeap(t.first, t.second);
+        if (ans != kthLargestQuickselect(t.first, t.second)) cout << "mismatch ";
+        cout << ans << endl;
+    }
     return 0;
 }

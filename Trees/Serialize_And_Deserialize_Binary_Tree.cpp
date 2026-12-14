@@ -1,12 +1,44 @@
 /*
     Serialize and Deserialize Binary Tree (LeetCode 297)
 
-    Convert a binary tree to a string, and convert that string back to the same
-    tree. Here the string is the level order traversal, with # for a missing node.
+    Serialization is the process of converting a data structure or object into
+    a sequence of bits so that it can be stored in a file or memory buffer, or
+    transmitted across a network connection link to be reconstructed later in
+    the same or another computer environment.
+
+    Design an algorithm to serialize and deserialize a binary tree. There is no
+    restriction on how the algorithm should work. You just need to ensure that a
+    binary tree can be serialized to a string and this string can be
+    deserialized to the original tree structure.
+
+    Here the string is the level order traversal with # for a missing child and
+    commas between values; an empty tree is the empty string. Each example
+    prints the serialized string, then whether deserializing it and serializing
+    again gives the same string.
 
     Input:  root = [1, 2, 3, null, null, 4, 5]
     Output: serialized = "1,2,3,#,#,4,5,#,#,#,#"
-            the deserialized tree serializes to the same string
+            round trip matches: true
+
+    Input:  root = []
+    Output: serialized = ""
+            round trip matches: true
+
+    Input:  root = [1]
+    Output: serialized = "1,#,#"
+            round trip matches: true
+
+    Input:  root = [-1, -2]
+    Output: serialized = "-1,-2,#,#,#"
+            round trip matches: true
+
+    Input:  root = [1, null, 2, null, 3]
+    Output: serialized = "1,#,2,#,3,#,#"
+            round trip matches: true
+
+    Constraints:
+    - The number of nodes in the tree is in the range [0, 10^4].
+    - -1000 <= Node.val <= 1000
 */
 
 #include <iostream>
@@ -108,15 +140,24 @@ TreeNode* deserialize(const string& data) {
 }
 
 int main() {
-    TreeNode* root = build({1, 2, 3, N, N, 4, 5});
+    vector<vector<int>> inputs = {
+        {1, 2, 3, N, N, 4, 5},
+        {},
+        {1},
+        {-1, -2},
+        {1, N, 2, N, 3}
+    };
 
-    string data = serialize(root);
-    cout << "serialized = \"" << data << "\"" << endl;
+    for (auto& input : inputs) {
+        TreeNode* root = build(input);
+        string data = serialize(root);
+        cout << "serialized = \"" << data << "\"" << endl;
 
-    TreeNode* copy = deserialize(data);
-    cout << "round trip matches: " << (serialize(copy) == data ? "true" : "false") << endl;
+        TreeNode* copy = deserialize(data);
+        cout << "round trip matches: " << (serialize(copy) == data ? "true" : "false") << endl;
 
-    freeTree(root);
-    freeTree(copy);
+        freeTree(root);
+        freeTree(copy);
+    }
     return 0;
 }

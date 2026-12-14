@@ -1,14 +1,34 @@
 /*
     Happy Number (LeetCode 202)
 
-    Replace a number by the sum of the squares of its digits, and repeat. A number
-    is happy if this process ends at 1. Otherwise it loops forever in a cycle.
+    Write an algorithm to determine if a number n is happy. A happy number is defined
+    by the following process:
+        - Starting with any positive integer, replace the number by the sum of the
+          squares of its digits.
+        - Repeat the process until the number equals 1 (where it will stay), or it
+          loops endlessly in a cycle which does not include 1.
+        - Those numbers for which this process ends in 1 are happy.
+    Return true if n is a happy number, and false if not.
+
+    Constraints:
+        1 <= n <= 2^31 - 1
 
     Input:  n = 19
     Output: true
-    (1^2 + 9^2 = 82, 8^2 + 2^2 = 68, 6^2 + 8^2 = 100, 1^2 + 0^2 + 0^2 = 1)
+    Explanation: 1^2 + 9^2 = 82, 8^2 + 2^2 = 68, 6^2 + 8^2 = 100, 1^2 + 0^2 + 0^2 = 1
 
     Input:  n = 2
+    Output: false
+    Explanation: 2 -> 4 -> 16 -> 37 -> 58 -> 89 -> 145 -> 42 -> 20 -> 4, a cycle without 1
+
+    Input:  n = 1
+    Output: true
+
+    Input:  n = 7
+    Output: true
+    Explanation: 7 -> 49 -> 97 -> 130 -> 10 -> 1
+
+    Input:  n = 2147483647
     Output: false
 */
 
@@ -41,5 +61,8 @@ int main() {
     cout << boolalpha;
     cout << isHappy(19) << endl;
     cout << isHappy(2) << endl;
+    cout << isHappy(1) << endl;
+    cout << isHappy(7) << endl;
+    cout << isHappy(2147483647) << endl;
     return 0;
 }

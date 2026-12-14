@@ -1,16 +1,45 @@
 /*
     Rotting Oranges (LeetCode 994)
 
-    In the grid, 0 is empty, 1 is a fresh orange and 2 is a rotten orange. Every
-    minute, each fresh orange next to a rotten one (up, down, left, right) becomes
-    rotten. Return the minutes until no fresh orange is left, or -1 if that is
-    impossible.
+    You are given an m x n grid where each cell can have one of three values:
+    - 0 representing an empty cell,
+    - 1 representing a fresh orange, or
+    - 2 representing a rotten orange.
+
+    Every minute, any fresh orange that is 4-directionally adjacent (up, down,
+    left or right) to a rotten orange becomes rotten.
+
+    Return the minimum number of minutes that must pass until no cell has a
+    fresh orange. If this is impossible, return -1.
+
+    Constraints:
+    - m == grid.length
+    - n == grid[i].length
+    - 1 <= m, n <= 10
+    - grid[i][j] is 0, 1 or 2.
 
     Input:  grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]
     Output: 4
 
     Input:  grid = [[2, 1, 1], [0, 1, 1], [1, 0, 1]]
     Output: -1
+    Explanation: the orange in the bottom left corner is never next to a rotten
+                 one, because rotting only spreads 4-directionally.
+
+    Input:  grid = [[0, 2]]
+    Output: 0
+    Explanation: there are no fresh oranges at minute 0, so the answer is 0.
+
+    Input:  grid = [[0, 0], [0, 0]]
+    Output: 0
+    Explanation: no oranges at all, so nothing has to rot.
+
+    Input:  grid = [[1, 1]]
+    Output: -1
+    Explanation: there is no rotten orange to start the spread.
+
+    Input:  grid = [[2, 1, 1, 1, 1]]
+    Output: 4
 */
 
 #include <iostream>
@@ -59,5 +88,9 @@ int orangesRotting(vector<vector<int>> grid) {
 int main() {
     cout << orangesRotting({{2, 1, 1}, {1, 1, 0}, {0, 1, 1}}) << endl;
     cout << orangesRotting({{2, 1, 1}, {0, 1, 1}, {1, 0, 1}}) << endl;
+    cout << orangesRotting({{0, 2}}) << endl;
+    cout << orangesRotting({{0, 0}, {0, 0}}) << endl;
+    cout << orangesRotting({{1, 1}}) << endl;
+    cout << orangesRotting({{2, 1, 1, 1, 1}}) << endl;
     return 0;
 }

@@ -1,15 +1,49 @@
 /*
     Rat in a Maze (GeeksforGeeks)
 
-    A rat starts at (0, 0) in an n x n maze and must reach (n-1, n-1). A cell with
-    1 is open and 0 is blocked. The rat can move Down (D), Left (L), Right (R) and
-    Up (U), and cannot visit a cell twice. Return all paths in lexicographic order.
+    A rat is placed at position (0, 0) in an n x n square matrix mat. Its goal is
+    to reach the destination at position (n-1, n-1). The rat can move in four
+    directions: 'U' (up), 'D' (down), 'L' (left) and 'R' (right).
 
-    Input:  maze = [[1, 0, 0, 0],
-                    [1, 1, 0, 1],
-                    [1, 1, 0, 0],
-                    [0, 1, 1, 1]]
+    The matrix contains only two values:
+        0: a blocked cell that the rat cannot travel through.
+        1: a free cell that the rat can pass through.
+
+    Find all possible paths the rat can take from (0, 0) to (n-1, n-1), where the
+    rat cannot visit the same cell twice on one path and can only move to adjacent
+    cells that are inside the matrix and not blocked. Each path is written as the
+    string of moves. If no path exists, return an empty list. The paths must be
+    returned in lexicographically sorted order.
+
+    Constraints:
+        2 <= n <= 5
+        0 <= mat[i][j] <= 1
+
+    Input:  mat = [[1, 0, 0, 0],
+                   [1, 1, 0, 1],
+                   [1, 1, 0, 0],
+                   [0, 1, 1, 1]]
     Output: ["DDRDRR", "DRDDRR"]
+
+    Input:  mat = [[1, 0],
+                   [1, 0]]
+    Output: []
+    Explanation: The destination cell is blocked.
+
+    Input:  mat = [[1, 1],
+                   [1, 1]]
+    Output: ["DR", "RD"]
+
+    Input:  mat = [[1, 1, 1],
+                   [1, 0, 1],
+                   [1, 1, 1]]
+    Output: ["DDRR", "RRDD"]
+    Explanation: The center is blocked, so the rat goes around it on either side.
+
+    Input:  mat = [[0, 1],
+                   [1, 1]]
+    Output: []
+    Explanation: The starting cell is blocked.
 */
 
 #include <iostream>
@@ -52,15 +86,26 @@ vector<string> findPaths(vector<vector<int>> maze) {
     return result;
 }
 
+// Prints the paths as ["DR", "RD"]
+void printPaths(const vector<string>& paths) {
+    cout << "[";
+    for (int i = 0; i < (int)paths.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << "\"" << paths[i] << "\"";
+    }
+    cout << "]" << endl;
+}
+
 int main() {
-    vector<vector<int>> maze = {
+    printPaths(findPaths({
         {1, 0, 0, 0},
         {1, 1, 0, 1},
         {1, 1, 0, 0},
         {0, 1, 1, 1}
-    };
-
-    for (const string& p : findPaths(maze)) cout << p << " ";
-    cout << endl;
+    }));
+    printPaths(findPaths({{1, 0}, {1, 0}}));
+    printPaths(findPaths({{1, 1}, {1, 1}}));
+    printPaths(findPaths({{1, 1, 1}, {1, 0, 1}, {1, 1, 1}}));
+    printPaths(findPaths({{0, 1}, {1, 1}}));
     return 0;
 }

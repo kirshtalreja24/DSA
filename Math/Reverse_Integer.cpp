@@ -1,17 +1,36 @@
 /*
     Reverse Integer (LeetCode 7)
 
-    Reverse the digits of a signed 32-bit integer x. If the result goes outside
-    the 32-bit signed range, return 0.
+    Given a signed 32-bit integer x, return x with its digits reversed. If reversing
+    x causes the value to go outside the signed 32-bit integer range [-2^31, 2^31 - 1],
+    then return 0. The sign stays in front, and leading zeros of the result are dropped.
+    Assume the environment does not allow you to store 64-bit integers (signed or
+    unsigned), so the overflow must be detected before it happens.
+
+    Constraints:
+        -2^31 <= x <= 2^31 - 1
 
     Input:  x = 123
     Output: 321
 
     Input:  x = -120
     Output: -21
+    Explanation: the reversed 021 loses its leading zero and keeps the sign
 
     Input:  x = 1534236469
     Output: 0
+    Explanation: 9646324351 is larger than 2^31 - 1
+
+    Input:  x = 0
+    Output: 0
+
+    Input:  x = -2147483648
+    Output: 0
+    Explanation: -8463847412 is smaller than -2^31
+
+    Input:  x = -2147483412
+    Output: -2143847412
+    Explanation: the reversed value still fits, just above -2^31
 */
 
 #include <iostream>
@@ -38,5 +57,8 @@ int main() {
     cout << reverse(123) << endl;
     cout << reverse(-120) << endl;
     cout << reverse(1534236469) << endl;
+    cout << reverse(0) << endl;
+    cout << reverse(INT_MIN) << endl;
+    cout << reverse(-2147483412) << endl;
     return 0;
 }

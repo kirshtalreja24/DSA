@@ -1,13 +1,42 @@
 /*
     Egg Dropping Puzzle (LeetCode 887, Super Egg Drop)
 
-    With k eggs and a building of n floors, find the minimum number of drops
-    needed in the worst case to find the highest floor from which an egg does
-    not break.
+    You are given k identical eggs and a building with n floors labeled from 1
+    to n. There exists a floor f, where 0 <= f <= n, such that any egg dropped
+    from a floor higher than f will break, and any egg dropped at or below floor
+    f will not break.
+
+    In each move, you may take an unbroken egg and drop it from any floor x
+    (where 1 <= x <= n). If the egg breaks, you can no longer use it. If the egg
+    does not break, you may reuse it in later moves.
+
+    Return the minimum number of moves that you need to determine with
+    certainty what the value of f is (that is, the number of moves needed in
+    the worst case when you drop the eggs as well as possible).
+
+    Constraints:
+        1 <= k <= 100
+        1 <= n <= 10^4
+
+    The program prints the fast answer followed by the classic DP answer in
+    brackets; both are always equal.
 
     Input:  k = 1, n = 2      Output: 2
+    Explanation: drop from floor 1. If it breaks, f = 0. Otherwise drop from
+                 floor 2. If it breaks, f = 1, otherwise f = 2.
+
     Input:  k = 2, n = 6      Output: 3
+
     Input:  k = 3, n = 14     Output: 4
+
+    Input:  k = 1, n = 1      Output: 1
+    Explanation: one drop from floor 1 tells whether f is 0 or 1.
+
+    Input:  k = 2, n = 100    Output: 14
+    Explanation: the classic "two eggs, 100 floors" puzzle: drop from floors
+                 14, 27, 39, ... and use the second egg one floor at a time.
+
+    Input:  k = 4, n = 20     Output: 5
 */
 
 #include <iostream>
@@ -50,5 +79,8 @@ int main() {
     cout << superEggDrop(1, 2) << " (classic: " << eggDropClassic(1, 2) << ")" << endl;
     cout << superEggDrop(2, 6) << " (classic: " << eggDropClassic(2, 6) << ")" << endl;
     cout << superEggDrop(3, 14) << " (classic: " << eggDropClassic(3, 14) << ")" << endl;
+    cout << superEggDrop(1, 1) << " (classic: " << eggDropClassic(1, 1) << ")" << endl;
+    cout << superEggDrop(2, 100) << " (classic: " << eggDropClassic(2, 100) << ")" << endl;
+    cout << superEggDrop(4, 20) << " (classic: " << eggDropClassic(4, 20) << ")" << endl;
     return 0;
 }

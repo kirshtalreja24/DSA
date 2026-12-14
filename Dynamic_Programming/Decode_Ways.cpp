@@ -1,12 +1,41 @@
 /*
     Decode Ways (LeetCode 91)
 
-    Letters are encoded as 'A' -> "1", ..., 'Z' -> "26". Return the number of
-    ways to decode a string of digits.
+    A message of letters A-Z is encoded into digits with the mapping
+    'A' -> "1", 'B' -> "2", ..., 'Z' -> "26".
 
-    Input:  s = "12"      Output: 2     ("AB" or "L")
-    Input:  s = "226"     Output: 3     ("BZ", "VF" or "BBF")
-    Input:  s = "06"      Output: 0
+    To decode an encoded message, all the digits must be grouped and mapped back
+    into letters using the reverse of the mapping (there may be several ways).
+    For example, "11106" can be decoded as "AAJF" with the grouping (1 1 10 6)
+    or "KJF" with the grouping (11 10 6). The grouping (1 11 06) is invalid
+    because "06" is not a valid code: only "6" maps to 'F', and a group may not
+    have a leading zero.
+
+    Given a string s containing only digits, return the number of ways to decode
+    it. If the string cannot be decoded in any valid way, return 0. The answer
+    is guaranteed to fit in a 32-bit integer.
+
+    Constraints:
+        1 <= s.length <= 100
+        s contains only digits and may contain leading zero(s).
+
+    Input:  s = "12"        Output: 2
+    Explanation: "AB" (1 2) or "L" (12).
+
+    Input:  s = "226"       Output: 3
+    Explanation: "BZ" (2 26), "VF" (22 6) or "BBF" (2 2 6).
+
+    Input:  s = "06"        Output: 0
+    Explanation: "06" cannot be mapped because of the leading zero.
+
+    Input:  s = "0"         Output: 0
+    Explanation: no letter is encoded as "0".
+
+    Input:  s = "11106"     Output: 2
+    Explanation: "AAJF" (1 1 10 6) or "KJF" (11 10 6).
+
+    Input:  s = "2101"      Output: 1
+    Explanation: only "BJA" (2 10 1); every 0 must be part of "10" or "20".
 */
 
 #include <iostream>
@@ -33,5 +62,8 @@ int main() {
     cout << numDecodings("12") << endl;
     cout << numDecodings("226") << endl;
     cout << numDecodings("06") << endl;
+    cout << numDecodings("0") << endl;
+    cout << numDecodings("11106") << endl;
+    cout << numDecodings("2101") << endl;
     return 0;
 }

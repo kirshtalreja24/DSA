@@ -1,15 +1,42 @@
 /*
     Binary Tree Maximum Path Sum (LeetCode 124)
 
-    A path is any sequence of connected nodes, each used at most once; it does not
-    have to pass through the root. Return the maximum sum of any non-empty path.
+    A path in a binary tree is a sequence of nodes where each pair of adjacent
+    nodes in the sequence has an edge connecting them. A node can only appear in
+    the sequence at most once. Note that the path does not need to pass through
+    the root.
+
+    The path sum of a path is the sum of the node's values in the path.
+
+    Given the root of a binary tree, return the maximum path sum of any
+    non-empty path.
 
     Input:  root = [1, 2, 3]
     Output: 6
+    Explanation: the optimal path is 2 -> 1 -> 3 with a path sum of 2 + 1 + 3 = 6.
 
     Input:  root = [-10, 9, 20, null, null, 15, 7]
     Output: 42
-    (15 -> 20 -> 7)
+    Explanation: the optimal path is 15 -> 20 -> 7 with a path sum of 15 + 20 + 7 = 42.
+
+    Input:  root = [-3]
+    Output: -3
+    Explanation: the path must contain at least one node.
+
+    Input:  root = [2, -1]
+    Output: 2
+
+    Input:  root = [-2, -1]
+    Output: -1
+    Explanation: all values are negative, so the best path is the single largest node.
+
+    Input:  root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1]
+    Output: 48
+    Explanation: the path 7 -> 11 -> 4 -> 5 -> 8 -> 13.
+
+    Constraints:
+    - The number of nodes in the tree is in the range [1, 3 * 10^4].
+    - -1000 <= Node.val <= 1000
 */
 
 #include <iostream>
@@ -78,13 +105,19 @@ int maxPathSum(TreeNode* root) {
 }
 
 int main() {
-    TreeNode* a = build({1, 2, 3});
-    TreeNode* b = build({-10, 9, 20, N, N, 15, 7});
+    vector<vector<int>> inputs = {
+        {1, 2, 3},
+        {-10, 9, 20, N, N, 15, 7},
+        {-3},
+        {2, -1},
+        {-2, -1},
+        {5, 4, 8, 11, N, 13, 4, 7, 2, N, N, N, 1}
+    };
 
-    cout << maxPathSum(a) << endl;
-    cout << maxPathSum(b) << endl;
-
-    freeTree(a);
-    freeTree(b);
+    for (auto& input : inputs) {
+        TreeNode* root = build(input);
+        cout << maxPathSum(root) << endl;
+        freeTree(root);
+    }
     return 0;
 }

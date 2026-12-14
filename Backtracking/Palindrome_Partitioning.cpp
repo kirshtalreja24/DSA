@@ -1,11 +1,34 @@
 /*
     Palindrome Partitioning (LeetCode 131)
 
-    Partition the string so that every substring of the partition is a palindrome.
-    Return all possible partitions.
+    Given a string s, partition s such that every substring of the partition is a
+    palindrome. Return all possible palindrome partitionings of s.
+
+    A partition splits s into one or more non-empty pieces that, joined in order,
+    give back s. A palindrome is a string that reads the same forward and backward.
+
+    Here the partitions are listed in the order the program finds them: shorter
+    first pieces come first.
+
+    Constraints:
+        1 <= s.length <= 16
+        s contains only lowercase English letters.
 
     Input:  s = "aab"
     Output: [["a", "a", "b"], ["aa", "b"]]
+
+    Input:  s = "a"
+    Output: [["a"]]
+
+    Input:  s = "aaa"
+    Output: [["a", "a", "a"], ["a", "aa"], ["aa", "a"], ["aaa"]]
+
+    Input:  s = "abc"
+    Output: [["a", "b", "c"]]
+    Explanation: No piece longer than one letter is a palindrome.
+
+    Input:  s = "abba"
+    Output: [["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]]
 */
 
 #include <iostream>
@@ -43,10 +66,26 @@ vector<vector<string>> partition(const string& s) {
     return result;
 }
 
-int main() {
-    for (auto& parts : partition("aab")) {
-        for (const string& p : parts) cout << p << " ";
-        cout << endl;
+// Prints the partitions as [["a", "b"], ["c"]]
+void printPartitions(const vector<vector<string>>& partitions) {
+    cout << "[";
+    for (int i = 0; i < (int)partitions.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << "[";
+        for (int j = 0; j < (int)partitions[i].size(); j++) {
+            if (j > 0) cout << ", ";
+            cout << "\"" << partitions[i][j] << "\"";
+        }
+        cout << "]";
     }
+    cout << "]" << endl;
+}
+
+int main() {
+    printPartitions(partition("aab"));
+    printPartitions(partition("a"));
+    printPartitions(partition("aaa"));
+    printPartitions(partition("abc"));
+    printPartitions(partition("abba"));
     return 0;
 }

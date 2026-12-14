@@ -1,10 +1,36 @@
 /*
     Merge k Sorted Lists (LeetCode 23)
 
-    Merge k sorted linked lists into one sorted linked list.
+    You are given an array of k linked lists lists, where each linked list is
+    sorted in ascending order. Merge all the linked lists into one sorted linked
+    list and return it.
+
+    Constraints:
+    - k == lists.length
+    - 0 <= k <= 10^4
+    - 0 <= lists[i].length <= 500
+    - -10^4 <= lists[i][j] <= 10^4
+    - lists[i] is sorted in ascending order.
+    - The sum of lists[i].length will not exceed 10^4.
 
     Input:  lists = [[1, 4, 5], [1, 3, 4], [2, 6]]
     Output: [1, 1, 2, 3, 4, 4, 5, 6]
+    Explanation: merging 1->4->5, 1->3->4 and 2->6 gives 1->1->2->3->4->4->5->6.
+
+    Input:  lists = []
+    Output: []
+
+    Input:  lists = [[]]
+    Output: []
+
+    Input:  lists = [[-3, 0, 7], [], [-5, -3, 10]]
+    Output: [-5, -3, -3, 0, 7, 10]
+
+    Input:  lists = [[2]]
+    Output: [2]
+
+    Input:  lists = [[1, 2, 3], [4, 5, 6]]
+    Output: [1, 2, 3, 4, 5, 6]
 */
 
 #include <iostream>
@@ -29,8 +55,12 @@ ListNode* build(const vector<int>& values) {
 }
 
 void print(ListNode* head) {
-    for (; head; head = head->next) cout << head->val << " ";
-    cout << endl;
+    cout << "[";
+    for (ListNode* node = head; node; node = node->next) {
+        if (node != head) cout << ", ";
+        cout << node->val;
+    }
+    cout << "]" << endl;
 }
 
 void freeList(ListNode* head) {
@@ -68,8 +98,21 @@ ListNode* mergeKLists(const vector<ListNode*>& lists) {
 }
 
 int main() {
-    ListNode* merged = mergeKLists({build({1, 4, 5}), build({1, 3, 4}), build({2, 6})});
-    print(merged);
-    freeList(merged);
+    vector<vector<vector<int>>> tests = {
+        {{1, 4, 5}, {1, 3, 4}, {2, 6}},
+        {},
+        {{}},
+        {{-3, 0, 7}, {}, {-5, -3, 10}},
+        {{2}},
+        {{1, 2, 3}, {4, 5, 6}}
+    };
+
+    for (auto& test : tests) {
+        vector<ListNode*> lists;
+        for (auto& values : test) lists.push_back(build(values));
+        ListNode* merged = mergeKLists(lists);
+        print(merged);
+        freeList(merged);
+    }
     return 0;
 }

@@ -1,13 +1,33 @@
 /*
     Remove Nth Node From End of List (LeetCode 19)
 
-    Remove the nth node from the end of the list in one pass and return the head.
+    Given the head of a linked list, remove the nth node from the end of the
+    list and return its head. n = 1 means the last node, and n equal to the
+    length of the list means the head itself.
+
+    Follow up: could you do this in one pass?
+
+    Constraints:
+      - The number of nodes in the list is sz.
+      - 1 <= sz <= 30
+      - 0 <= Node.val <= 100
+      - 1 <= n <= sz
 
     Input:  head = [1, 2, 3, 4, 5], n = 2
     Output: [1, 2, 3, 5]
 
     Input:  head = [1], n = 1
     Output: []
+
+    Input:  head = [1, 2], n = 1
+    Output: [1]
+
+    Input:  head = [1, 2], n = 2
+    Output: [2]
+    Explanation: the 2nd node from the end is the head
+
+    Input:  head = [1, 2, 3, 4, 5], n = 1
+    Output: [1, 2, 3, 4]
 */
 
 #include <iostream>
@@ -31,8 +51,8 @@ ListNode* build(const vector<int>& values) {
 }
 
 void print(ListNode* head) {
-    cout << "[ ";
-    for (; head; head = head->next) cout << head->val << " ";
+    cout << "[";
+    for (; head; head = head->next) cout << head->val << (head->next ? ", " : "");
     cout << "]" << endl;
 }
 
@@ -70,7 +90,19 @@ int main() {
     ListNode* b = removeNthFromEnd(build({1}), 1);
     print(b);
 
+    ListNode* c = removeNthFromEnd(build({1, 2}), 1);
+    print(c);
+
+    ListNode* d = removeNthFromEnd(build({1, 2}), 2);
+    print(d);
+
+    ListNode* e = removeNthFromEnd(build({1, 2, 3, 4, 5}), 1);
+    print(e);
+
     freeList(a);
     freeList(b);
+    freeList(c);
+    freeList(d);
+    freeList(e);
     return 0;
 }

@@ -1,15 +1,39 @@
 /*
     Longest Palindromic Subsequence (LeetCode 516)
 
-    Return the length of the longest subsequence of s that is a palindrome.
+    Given a string s, find the length of the longest palindromic subsequence
+    in s.
+
+    A subsequence is a sequence that can be derived from another sequence by
+    deleting some or no elements without changing the order of the remaining
+    elements. A palindrome reads the same forwards and backwards.
+
+    Constraints:
+        1 <= s.length <= 1000
+        s consists only of lowercase English letters.
 
     Input:  s = "bbbab"
     Output: 4
-    ("bbbb")
+    Explanation: "bbbb"
 
     Input:  s = "cbbd"
     Output: 2
-    ("bb")
+    Explanation: "bb"
+
+    Input:  s = "a"
+    Output: 1
+
+    Input:  s = "abcd"
+    Output: 1
+    Explanation: all letters are different, so any single letter is the answer.
+
+    Input:  s = "racecar"
+    Output: 7
+    Explanation: the whole string is already a palindrome.
+
+    Input:  s = "agbdba"
+    Output: 5
+    Explanation: "abdba"
 */
 
 #include <iostream>
@@ -22,6 +46,7 @@ using namespace std;
 // (It is also the LCS of s and its reverse.)
 int longestPalindromeSubseq(const string& s) {
     int n = s.size();
+    if (n == 0) return 0;
     vector<vector<int>> dp(n, vector<int>(n, 0));
     for (int i = n - 1; i >= 0; i--) {
         dp[i][i] = 1;
@@ -36,5 +61,9 @@ int longestPalindromeSubseq(const string& s) {
 int main() {
     cout << longestPalindromeSubseq("bbbab") << endl;
     cout << longestPalindromeSubseq("cbbd") << endl;
+    cout << longestPalindromeSubseq("a") << endl;
+    cout << longestPalindromeSubseq("abcd") << endl;
+    cout << longestPalindromeSubseq("racecar") << endl;
+    cout << longestPalindromeSubseq("agbdba") << endl;
     return 0;
 }

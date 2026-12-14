@@ -1,11 +1,34 @@
 /*
     Letter Combinations of a Phone Number (LeetCode 17)
 
-    Given a string of digits from 2 to 9, return all letter combinations the
-    number could represent, using the letters on a phone keypad.
+    Given a string containing digits from 2 to 9 inclusive, return all possible
+    letter combinations that the number could represent. Return the answer in
+    any order; here the combinations are listed in keypad order.
+
+    A mapping of digits to letters (just like on the telephone buttons) is
+    given below. Note that 1 does not map to any letters.
+
+        2: abc    3: def    4: ghi    5: jkl
+        6: mno    7: pqrs   8: tuv    9: wxyz
+
+    If the input string is empty, the answer is an empty list.
+
+    Constraints:
+        0 <= digits.length <= 4
+        digits[i] is a digit in the range ['2', '9']
 
     Input:  digits = "23"
     Output: ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"]
+
+    Input:  digits = ""
+    Output: []
+
+    Input:  digits = "2"
+    Output: ["a", "b", "c"]
+
+    Input:  digits = "79"
+    Output: ["pw", "px", "py", "pz", "qw", "qx", "qy", "qz", "rw", "rx", "ry", "rz", "sw", "sx", "sy", "sz"]
+    Explanation: 7 and 9 both have 4 letters, so there are 4 * 4 = 16 combinations.
 */
 
 #include <iostream>
@@ -38,10 +61,20 @@ vector<string> letterCombinations(const string& digits) {
     return result;
 }
 
-int main() {
-    for (const string& s : letterCombinations("23")) {
-        cout << s << " ";
+// Prints the list as ["a", "b", ...]
+void printList(const vector<string>& list) {
+    cout << "[";
+    for (int i = 0; i < (int)list.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << "\"" << list[i] << "\"";
     }
-    cout << endl;
+    cout << "]" << endl;
+}
+
+int main() {
+    printList(letterCombinations("23"));
+    printList(letterCombinations(""));
+    printList(letterCombinations("2"));
+    printList(letterCombinations("79"));
     return 0;
 }

@@ -1,11 +1,37 @@
 /*
     01 Matrix (LeetCode 542)
 
-    For each cell, return the distance to the nearest 0 (moving up, down, left,
-    right).
+    Given an m x n binary matrix mat, return the distance of the nearest 0 for
+    each cell.
+
+    The distance between two cells sharing a common edge is 1. In other words,
+    you may move up, down, left or right, and the distance is the number of
+    moves. A cell that holds 0 has distance 0.
+
+    Constraints:
+        m == mat.length
+        n == mat[i].length
+        1 <= m, n <= 10^4
+        1 <= m * n <= 10^4
+        mat[i][j] is either 0 or 1.
+        There is at least one 0 in mat.
+
+    Input:  mat = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+    Output: [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
 
     Input:  mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]
     Output: [[0, 0, 0], [0, 1, 0], [1, 2, 1]]
+
+    Input:  mat = [[0]]
+    Output: [[0]]
+
+    Input:  mat = [[1, 1, 1], [1, 1, 1], [1, 1, 0]]
+    Output: [[4, 3, 2], [3, 2, 1], [2, 1, 0]]
+    Explanation: The only 0 is in the corner, so each distance is the number of
+                 row and column steps to it.
+
+    Input:  mat = [[1, 0, 1, 1]]
+    Output: [[1, 0, 1, 2]]
 */
 
 #include <iostream>
@@ -44,10 +70,21 @@ vector<vector<int>> updateMatrix(const vector<vector<int>>& mat) {
     return dist;
 }
 
-int main() {
-    for (auto& row : updateMatrix({{0, 0, 0}, {0, 1, 0}, {1, 1, 1}})) {
-        for (int x : row) cout << x << " ";
-        cout << endl;
+void printMatrix(const vector<vector<int>>& mat) {
+    cout << "[";
+    for (int i = 0; i < (int)mat.size(); i++) {
+        cout << (i > 0 ? ", [" : "[");
+        for (int j = 0; j < (int)mat[i].size(); j++) cout << (j > 0 ? ", " : "") << mat[i][j];
+        cout << "]";
     }
+    cout << "]" << endl;
+}
+
+int main() {
+    printMatrix(updateMatrix({{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}));
+    printMatrix(updateMatrix({{0, 0, 0}, {0, 1, 0}, {1, 1, 1}}));
+    printMatrix(updateMatrix({{0}}));
+    printMatrix(updateMatrix({{1, 1, 1}, {1, 1, 1}, {1, 1, 0}}));
+    printMatrix(updateMatrix({{1, 0, 1, 1}}));
     return 0;
 }

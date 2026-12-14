@@ -1,14 +1,32 @@
 /*
     Balanced Binary Tree (LeetCode 110)
 
-    A tree is height-balanced if, at every node, the heights of the left and
-    right subtrees differ by at most one.
+    Given a binary tree, determine if it is height-balanced.
+
+    A height-balanced binary tree is a binary tree in which the depth of the
+    two subtrees of every node never differs by more than one. The height of an
+    empty tree is 0, so an empty tree is balanced.
 
     Input:  root = [3, 9, 20, null, null, 15, 7]
     Output: true
 
     Input:  root = [1, 2, 2, 3, 3, null, null, 4, 4]
     Output: false
+    Explanation: at the root the left subtree has height 3 and the right subtree has height 1.
+
+    Input:  root = []
+    Output: true
+
+    Input:  root = [1, null, 2, null, 3]
+    Output: false
+    Explanation: the root has an empty left subtree and a right subtree of height 2.
+
+    Input:  root = [1, 2, 3, 4, 5, 6, null, 8]
+    Output: true
+
+    Constraints:
+    - The number of nodes in the tree is in the range [0, 5000].
+    - -10^4 <= Node.val <= 10^4
 */
 
 #include <iostream>
@@ -78,14 +96,19 @@ bool isBalanced(TreeNode* root) {
 }
 
 int main() {
-    TreeNode* a = build({3, 9, 20, N, N, 15, 7});
-    TreeNode* b = build({1, 2, 2, 3, 3, N, N, 4, 4});
+    vector<vector<int>> inputs = {
+        {3, 9, 20, N, N, 15, 7},
+        {1, 2, 2, 3, 3, N, N, 4, 4},
+        {},
+        {1, N, 2, N, 3},
+        {1, 2, 3, 4, 5, 6, N, 8}
+    };
 
     cout << boolalpha;
-    cout << isBalanced(a) << endl;
-    cout << isBalanced(b) << endl;
-
-    freeTree(a);
-    freeTree(b);
+    for (auto& input : inputs) {
+        TreeNode* root = build(input);
+        cout << isBalanced(root) << endl;
+        freeTree(root);
+    }
     return 0;
 }

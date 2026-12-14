@@ -1,12 +1,37 @@
 /*
     Count Inversions (GeeksforGeeks)
 
-    Count the pairs (i, j) with i < j and arr[i] > arr[j]. This shows how far the
-    array is from being sorted.
+    Given an array of integers arr[], find the inversion count of the array.
+
+    Two elements arr[i] and arr[j] form an inversion if arr[i] > arr[j] and
+    i < j.
+
+    The inversion count shows how far (or close) the array is from being sorted.
+    If the array is already sorted, the inversion count is 0. If the array is
+    sorted in reverse order, the inversion count is the maximum possible.
+
+    Constraints:
+    1 <= arr.size() <= 10^5
+    1 <= arr[i] <= 10^4
 
     Input:  arr = [2, 4, 1, 3, 5]
     Output: 3
-    (the pairs (2, 1), (4, 1), (4, 3))
+    Explanation: the inversions are (2, 1), (4, 1) and (4, 3).
+
+    Input:  arr = [2, 3, 4, 5, 6]
+    Output: 0
+    Explanation: the array is already sorted.
+
+    Input:  arr = [10, 10, 10]
+    Output: 0
+    Explanation: equal elements do not form an inversion.
+
+    Input:  arr = [5, 4, 3, 2, 1]
+    Output: 10
+    Explanation: reverse sorted, so every pair is an inversion (5 * 4 / 2 = 10).
+
+    Input:  arr = [1]
+    Output: 0
 */
 
 #include <iostream>
@@ -47,7 +72,16 @@ long long countInversions(vector<int>& arr, int low, int high) {
 }
 
 int main() {
-    vector<int> arr = {2, 4, 1, 3, 5};
-    cout << countInversions(arr, 0, arr.size() - 1) << endl;
+    vector<vector<int>> tests = {
+        {2, 4, 1, 3, 5},
+        {2, 3, 4, 5, 6},
+        {10, 10, 10},
+        {5, 4, 3, 2, 1},
+        {1}
+    };
+
+    for (vector<int>& arr : tests) {
+        cout << countInversions(arr, 0, arr.size() - 1) << endl;
+    }
     return 0;
 }

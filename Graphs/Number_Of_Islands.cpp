@@ -1,8 +1,18 @@
 /*
     Number of Islands (LeetCode 200)
 
-    In a grid of '1' (land) and '0' (water), return the number of islands. An
-    island is land connected up, down, left or right.
+    Given an m x n 2D binary grid grid which represents a map of '1's (land) and
+    '0's (water), return the number of islands.
+
+    An island is surrounded by water and is formed by connecting adjacent lands
+    horizontally or vertically (not diagonally). You may assume all four edges
+    of the grid are surrounded by water.
+
+    Constraints:
+        m == grid.length
+        n == grid[i].length
+        1 <= m, n <= 300
+        grid[i][j] is '0' or '1'.
 
     Input:  grid = 11110
                    11010
@@ -15,6 +25,20 @@
                    00100
                    00011
     Output: 3
+
+    Input:  grid = 000
+                   000
+    Output: 0
+    Explanation: The grid is all water.
+
+    Input:  grid = 1
+    Output: 1
+
+    Input:  grid = 101
+                   010
+                   101
+    Output: 5
+    Explanation: The cells touch only diagonally, so each one is its own island.
 */
 
 #include <iostream>
@@ -50,5 +74,8 @@ int numIslands(vector<string> grid) {
 int main() {
     cout << numIslands({"11110", "11010", "11000", "00000"}) << endl;
     cout << numIslands({"11000", "11000", "00100", "00011"}) << endl;
+    cout << numIslands({"000", "000"}) << endl;
+    cout << numIslands({"1"}) << endl;
+    cout << numIslands({"101", "010", "101"}) << endl;
     return 0;
 }

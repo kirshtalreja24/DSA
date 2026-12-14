@@ -1,15 +1,33 @@
 /*
     Palindrome Number (LeetCode 9)
 
-    Return true if the integer x reads the same backward as forward.
+    Given an integer x, return true if x is a palindrome, and false otherwise.
+    An integer is a palindrome when it reads the same forward and backward, so a
+    negative number is never a palindrome (the minus sign is only at the front).
+    Try to solve it without converting the integer to a string.
+
+    Constraints:
+        -2^31 <= x <= 2^31 - 1
 
     Input:  x = 121
     Output: true
+    Explanation: 121 reads as 121 from left to right and from right to left
 
     Input:  x = -121
     Output: false
+    Explanation: from right to left it reads 121-
 
     Input:  x = 10
+    Output: false
+    Explanation: from right to left it reads 01
+
+    Input:  x = 0
+    Output: true
+
+    Input:  x = 1234554321
+    Output: true
+
+    Input:  x = 2147483647
     Output: false
 */
 
@@ -35,5 +53,8 @@ int main() {
     cout << isPalindrome(121) << endl;
     cout << isPalindrome(-121) << endl;
     cout << isPalindrome(10) << endl;
+    cout << isPalindrome(0) << endl;
+    cout << isPalindrome(1234554321) << endl;
+    cout << isPalindrome(2147483647) << endl;
     return 0;
 }

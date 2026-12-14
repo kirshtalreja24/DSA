@@ -1,10 +1,41 @@
 /*
     3Sum (LeetCode 15)
 
-    Return all unique triplets [a, b, c] from the array such that a + b + c = 0.
+    Given an integer array nums, return all the triplets
+    [nums[i], nums[j], nums[k]] such that i != j, i != k, j != k and
+    nums[i] + nums[j] + nums[k] == 0.
+
+    The solution set must not contain duplicate triplets: two triplets with the
+    same values count as one, even if they use different indices. The order of
+    the output and of the numbers inside a triplet does not matter; here each
+    triplet is listed in increasing order and the triplets are listed in
+    increasing order too.
+
+    Constraints:
+        3 <= nums.length <= 3000
+        -10^5 <= nums[i] <= 10^5
 
     Input:  nums = [-1, 0, 1, 2, -1, -4]
     Output: [[-1, -1, 2], [-1, 0, 1]]
+    Explanation: -1 + 0 + 1 = 0 and -1 + -1 + 2 = 0. The triplet [-1, 0, 1] can be
+    formed with either -1, but it is listed only once.
+
+    Input:  nums = [0, 1, 1]
+    Output: []
+    Explanation: the only triplet sums to 2, so there is no answer.
+
+    Input:  nums = [0, 0, 0]
+    Output: [[0, 0, 0]]
+
+    Input:  nums = [0, 0, 0, 0]
+    Output: [[0, 0, 0]]
+    Explanation: many index choices give [0, 0, 0], but duplicates are removed.
+
+    Input:  nums = [-2, 0, 1, 1, 2]
+    Output: [[-2, 0, 2], [-2, 1, 1]]
+
+    Input:  nums = [100000, -100000, 0, 1]
+    Output: [[-100000, 0, 100000]]
 */
 
 #include <iostream>
@@ -41,11 +72,24 @@ vector<vector<int>> threeSum(vector<int> nums) {
 }
 
 int main() {
-    vector<int> nums = {-1, 0, 1, 2, -1, -4};
+    vector<vector<int>> tests = {
+        {-1, 0, 1, 2, -1, -4},
+        {0, 1, 1},
+        {0, 0, 0},
+        {0, 0, 0, 0},
+        {-2, 0, 1, 1, 2},
+        {100000, -100000, 0, 1}
+    };
 
-    for (auto& t : threeSum(nums)) {
-        cout << "[" << t[0] << ", " << t[1] << ", " << t[2] << "] ";
+    for (auto& nums : tests) {
+        vector<vector<int>> triplets = threeSum(nums);
+        cout << "[";
+        for (int i = 0; i < (int)triplets.size(); i++) {
+            if (i > 0) cout << ", ";
+            vector<int>& t = triplets[i];
+            cout << "[" << t[0] << ", " << t[1] << ", " << t[2] << "]";
+        }
+        cout << "]" << endl;
     }
-    cout << endl;
     return 0;
 }

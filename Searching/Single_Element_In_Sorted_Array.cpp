@@ -1,11 +1,33 @@
 /*
     Single Element in a Sorted Array (LeetCode 540)
 
-    In a sorted array every element appears exactly twice, except one element that
-    appears once. Find it in O(log n) time and O(1) space.
+    You are given a sorted array consisting of only integers where every element
+    appears exactly twice, except for one element which appears exactly once.
+
+    Return the single element that appears only once.
+
+    Your solution must run in O(log n) time and O(1) space.
+
+    Constraints:
+    1 <= nums.length <= 10^5
+    0 <= nums[i] <= 10^5
 
     Input:  nums = [1, 1, 2, 3, 3, 4, 4, 8, 8]
     Output: 2
+
+    Input:  nums = [3, 3, 7, 7, 10, 11, 11]
+    Output: 10
+
+    Input:  nums = [1]
+    Output: 1
+
+    Input:  nums = [1, 2, 2]
+    Output: 1
+    Explanation: the single element is the first one.
+
+    Input:  nums = [1, 1, 2]
+    Output: 2
+    Explanation: the single element is the last one.
 */
 
 #include <iostream>
@@ -31,5 +53,9 @@ int singleNonDuplicate(const vector<int>& nums) {
 
 int main() {
     cout << singleNonDuplicate({1, 1, 2, 3, 3, 4, 4, 8, 8}) << endl;
+    cout << singleNonDuplicate({3, 3, 7, 7, 10, 11, 11}) << endl;
+    cout << singleNonDuplicate({1}) << endl;
+    cout << singleNonDuplicate({1, 2, 2}) << endl;
+    cout << singleNonDuplicate({1, 1, 2}) << endl;
     return 0;
 }

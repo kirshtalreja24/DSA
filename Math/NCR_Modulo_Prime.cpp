@@ -1,12 +1,27 @@
 /*
     nCr Modulo a Prime
 
-    Answer several queries of C(n, r) modulo 1e9 + 7, for n up to 10^6.
+    Given several queries (n, r), return for each one the binomial coefficient
+    C(n, r) = n! / (r! * (n - r)!), the number of ways to choose r items out of n,
+    modulo the prime p = 10^9 + 7. If r < 0 or r > n, the answer is 0, and C(n, 0) = 1.
+    Since the values of n are large and there are many queries, precompute factorials
+    and inverse factorials once, then answer each query in O(1).
 
-    Input:  queries = (5, 2), (10, 3), (1000000, 500000)
+    Constraints:
+        0 <= n <= 10^6
+        0 <= r <= 10^6
+        1 <= number of queries <= 10^5
+        p = 10^9 + 7 (a prime, so every factorial below p has a modular inverse)
+
+    Input:  queries = (5, 2), (10, 3), (1000000, 500000), (0, 0), (4, 7), (1000000, 1)
     Output: 10
             120
             996692777
+            1
+            0
+            1000000
+    Explanation: C(0, 0) = 1 (one way to choose nothing), C(4, 7) = 0 since r > n,
+                 C(1000000, 1) = 1000000 which is already less than p
 */
 
 #include <iostream>
@@ -54,5 +69,8 @@ int main() {
     cout << nCr(5, 2) << endl;
     cout << nCr(10, 3) << endl;
     cout << nCr(1000000, 500000) << endl;
+    cout << nCr(0, 0) << endl;
+    cout << nCr(4, 7) << endl;
+    cout << nCr(1000000, 1) << endl;
     return 0;
 }

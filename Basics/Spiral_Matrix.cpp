@@ -1,13 +1,39 @@
 /*
     Spiral Matrix (LeetCode 54)
 
-    Return all elements of an m x n matrix in spiral order (clockwise from the
-    top-left corner).
+    Given an m x n matrix, return all elements of the matrix in spiral order.
 
-    Input:  matrix = [[1, 2, 3],
-                      [4, 5, 6],
-                      [7, 8, 9]]
+    Spiral order starts at the top-left corner and goes clockwise: right along
+    the top row, down the right column, left along the bottom row, up the left
+    column, and then repeats on the remaining inner part of the matrix until
+    every element has been visited exactly once. The matrix does not have to be
+    square.
+
+    Constraints:
+        m == matrix.length
+        n == matrix[i].length
+        1 <= m, n <= 10
+        -100 <= matrix[i][j] <= 100
+
+    Input:  matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     Output: [1, 2, 3, 6, 9, 8, 7, 4, 5]
+
+    Input:  matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+    Output: [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+
+    Input:  matrix = [[7]]
+    Output: [7]
+
+    Input:  matrix = [[1, 2, 3]]
+    Output: [1, 2, 3]
+    Explanation: a single row is read left to right.
+
+    Input:  matrix = [[1], [2], [3]]
+    Output: [1, 2, 3]
+    Explanation: a single column is read top to bottom.
+
+    Input:  matrix = [[-1, -2], [-3, -4], [-5, -6]]
+    Output: [-1, -2, -4, -6, -5, -3]
 */
 
 #include <iostream>
@@ -43,9 +69,23 @@ vector<int> spiralOrder(const vector<vector<int>>& matrix) {
 }
 
 int main() {
-    vector<vector<int>> matrix = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    vector<vector<vector<int>>> tests = {
+        {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}},
+        {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}},
+        {{7}},
+        {{1, 2, 3}},
+        {{1}, {2}, {3}},
+        {{-1, -2}, {-3, -4}, {-5, -6}}
+    };
 
-    for (int x : spiralOrder(matrix)) cout << x << " ";
-    cout << endl;
+    for (auto& matrix : tests) {
+        vector<int> order = spiralOrder(matrix);
+        cout << "[";
+        for (int i = 0; i < (int)order.size(); i++) {
+            if (i > 0) cout << ", ";
+            cout << order[i];
+        }
+        cout << "]" << endl;
+    }
     return 0;
 }

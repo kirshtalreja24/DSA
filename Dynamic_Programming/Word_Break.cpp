@@ -1,14 +1,38 @@
 /*
     Word Break (LeetCode 139)
 
-    Return true if s can be split into a sequence of one or more dictionary words.
-    A word can be used more than once.
+    Given a string s and a dictionary of strings wordDict, return true if s can
+    be segmented into a space-separated sequence of one or more dictionary
+    words, otherwise false.
+
+    Note that the same word in the dictionary may be reused multiple times in
+    the segmentation.
+
+    Constraints:
+        1 <= s.length <= 300
+        1 <= wordDict.length <= 1000
+        1 <= wordDict[i].length <= 20
+        s and wordDict[i] consist of only lowercase English letters.
+        All the strings of wordDict are unique.
 
     Input:  s = "leetcode", wordDict = ["leet", "code"]
     Output: true
+    Explanation: "leetcode" can be segmented as "leet code".
+
+    Input:  s = "applepenapple", wordDict = ["apple", "pen"]
+    Output: true
+    Explanation: "apple pen apple"; the word "apple" is reused.
 
     Input:  s = "catsandog", wordDict = ["cats", "dog", "sand", "and", "cat"]
     Output: false
+    Explanation: "cats and" or "cat sand" always leaves "og", which is not a word.
+
+    Input:  s = "a", wordDict = ["b"]
+    Output: false
+
+    Input:  s = "aaaaaaa", wordDict = ["aaaa", "aaa"]
+    Output: true
+    Explanation: "aaa aaaa" (3 + 4 = 7).
 */
 
 #include <iostream>
@@ -35,6 +59,9 @@ bool wordBreak(const string& s, const vector<string>& wordDict) {
 int main() {
     cout << boolalpha;
     cout << wordBreak("leetcode", {"leet", "code"}) << endl;
+    cout << wordBreak("applepenapple", {"apple", "pen"}) << endl;
     cout << wordBreak("catsandog", {"cats", "dog", "sand", "and", "cat"}) << endl;
+    cout << wordBreak("a", {"b"}) << endl;
+    cout << wordBreak("aaaaaaa", {"aaaa", "aaa"}) << endl;
     return 0;
 }

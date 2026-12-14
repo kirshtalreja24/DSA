@@ -1,14 +1,36 @@
 /*
     Longest Palindromic Substring (LeetCode 5)
 
-    Return the longest substring of s that is a palindrome.
+    Given a string s, return the longest palindromic substring in s.
+
+    A substring is a contiguous non-empty sequence of characters within the
+    string. A string is a palindrome when it reads the same forward and
+    backward. If several palindromes share the longest length, any of them is
+    accepted; this program returns the one that starts first.
+
+    Constraints:
+    1 <= s.length <= 1000
+    s consists of only digits and English letters.
 
     Input:  s = "babad"
     Output: "bab"
-    ("aba" is also valid)
+    Explanation: "aba" is also a valid answer.
 
     Input:  s = "cbbd"
     Output: "bb"
+
+    Input:  s = "a"
+    Output: "a"
+
+    Input:  s = "ac"
+    Output: "a"
+    Explanation: No palindrome is longer than one character, so the first one is returned.
+
+    Input:  s = "aaaa"
+    Output: "aaaa"
+
+    Input:  s = "forgeeksskeegfor"
+    Output: "geeksskeeg"
 */
 
 #include <iostream>
@@ -39,7 +61,11 @@ string longestPalindrome(const string& s) {
 }
 
 int main() {
-    cout << longestPalindrome("babad") << endl;
-    cout << longestPalindrome("cbbd") << endl;
+    cout << "\"" << longestPalindrome("babad") << "\"" << endl;
+    cout << "\"" << longestPalindrome("cbbd") << "\"" << endl;
+    cout << "\"" << longestPalindrome("a") << "\"" << endl;
+    cout << "\"" << longestPalindrome("ac") << "\"" << endl;
+    cout << "\"" << longestPalindrome("aaaa") << "\"" << endl;
+    cout << "\"" << longestPalindrome("forgeeksskeegfor") << "\"" << endl;
     return 0;
 }

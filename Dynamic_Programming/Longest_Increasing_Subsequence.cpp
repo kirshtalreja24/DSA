@@ -1,11 +1,44 @@
 /*
     Longest Increasing Subsequence (LeetCode 300)
 
-    Return the length of the longest strictly increasing subsequence.
+    Given an integer array nums, return the length of the longest strictly
+    increasing subsequence.
+
+    A subsequence is an array that can be derived from another array by
+    deleting some or no elements without changing the order of the remaining
+    elements. "Strictly increasing" means every element is larger than the one
+    before it, so equal values cannot both be used.
+
+    Follow-up: can you come up with an algorithm that runs in O(n log n) time?
+
+    Constraints:
+        1 <= nums.length <= 2500
+        -10^4 <= nums[i] <= 10^4
+
+    The program prints the O(n^2) answer followed by the binary search answer
+    in brackets; both are always equal.
 
     Input:  nums = [10, 9, 2, 5, 3, 7, 101, 18]
     Output: 4
-    (2, 3, 7, 101)
+    Explanation: [2, 3, 7, 101]
+
+    Input:  nums = [0, 1, 0, 3, 2, 3]
+    Output: 4
+    Explanation: [0, 1, 2, 3]
+
+    Input:  nums = [7, 7, 7, 7, 7, 7, 7]
+    Output: 1
+    Explanation: equal values do not form an increasing pair.
+
+    Input:  nums = [5]
+    Output: 1
+
+    Input:  nums = [4, 10, 4, 3, 8, 9]
+    Output: 3
+    Explanation: [4, 8, 9] or [3, 8, 9]
+
+    Input:  nums = [-2, -1]
+    Output: 2
 */
 
 #include <iostream>
@@ -39,7 +72,10 @@ int lisBinarySearch(const vector<int>& nums) {
 }
 
 int main() {
-    vector<int> nums = {10, 9, 2, 5, 3, 7, 101, 18};
-    cout << lisDP(nums) << " (binary search: " << lisBinarySearch(nums) << ")" << endl;
+    vector<vector<int>> tests = {
+        {10, 9, 2, 5, 3, 7, 101, 18}, {0, 1, 0, 3, 2, 3}, {7, 7, 7, 7, 7, 7, 7}, {5}, {4, 10, 4, 3, 8, 9}, {-2, -1}};
+    for (auto& nums : tests) {
+        cout << lisDP(nums) << " (binary search: " << lisBinarySearch(nums) << ")" << endl;
+    }
     return 0;
 }

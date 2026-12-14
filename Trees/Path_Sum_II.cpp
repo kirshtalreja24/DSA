@@ -1,12 +1,51 @@
 /*
     Path Sum (LeetCode 112) and Path Sum II (LeetCode 113)
 
-    Path Sum: return true if some root-to-leaf path adds up to targetSum.
-    Path Sum II: return every root-to-leaf path that adds up to targetSum.
+    Path Sum: given the root of a binary tree and an integer targetSum, return
+    true if the tree has a root-to-leaf path such that adding up all the values
+    along the path equals targetSum.
+
+    Path Sum II: given the root of a binary tree and an integer targetSum,
+    return all root-to-leaf paths where the sum of the node values in the path
+    equals targetSum. Each path is returned as a list of the node values, not
+    node references.
+
+    A root-to-leaf path is a path starting from the root and ending at any leaf
+    node. A leaf is a node with no children. An empty tree has no paths.
+
+    Each example prints the Path Sum answer, then the Path Sum II answer.
 
     Input:  root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], targetSum = 22
     Output: true
             [[5, 4, 11, 2], [5, 8, 4, 5]]
+
+    Input:  root = [1, 2, 3], targetSum = 5
+    Output: false
+            []
+    Explanation: the root-to-leaf paths are 1 -> 2 (sum 3) and 1 -> 3 (sum 4).
+
+    Input:  root = [1, 2], targetSum = 0
+    Output: false
+            []
+
+    Input:  root = [], targetSum = 0
+    Output: false
+            []
+    Explanation: an empty tree has no root-to-leaf paths.
+
+    Input:  root = [-2, null, -3], targetSum = -5
+    Output: true
+            [[-2, -3]]
+
+    Input:  root = [1, 2, 2], targetSum = 3
+    Output: true
+            [[1, 2], [1, 2]]
+    Explanation: two different leaves give the same values.
+
+    Constraints:
+    - The number of nodes in the tree is in the range [0, 5000].
+    - -1000 <= Node.val <= 1000
+    - -1000 <= targetSum <= 1000
 */
 
 #include <iostream>
@@ -84,15 +123,37 @@ vector<vector<int>> pathSum(TreeNode* root, int target) {
     return result;
 }
 
-int main() {
-    TreeNode* root = build({5, 4, 8, 11, N, 13, 4, 7, 2, N, N, 5, 1});
-
-    cout << boolalpha << hasPathSum(root, 22) << endl;
-    for (auto& path : pathSum(root, 22)) {
-        for (int x : path) cout << x << " ";
-        cout << endl;
+void print(const vector<vector<int>>& paths) {
+    cout << "[";
+    for (size_t i = 0; i < paths.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << "[";
+        for (size_t j = 0; j < paths[i].size(); j++) {
+            if (j > 0) cout << ", ";
+            cout << paths[i][j];
+        }
+        cout << "]";
     }
+    cout << "]" << endl;
+}
 
-    freeTree(root);
+int main() {
+    vector<vector<int>> inputs = {
+        {5, 4, 8, 11, N, 13, 4, 7, 2, N, N, 5, 1},
+        {1, 2, 3},
+        {1, 2},
+        {},
+        {-2, N, -3},
+        {1, 2, 2}
+    };
+    vector<int> targets = {22, 5, 0, 0, -5, 3};
+
+    cout << boolalpha;
+    for (size_t i = 0; i < inputs.size(); i++) {
+        TreeNode* root = build(inputs[i]);
+        cout << hasPathSum(root, targets[i]) << endl;
+        print(pathSum(root, targets[i]));
+        freeTree(root);
+    }
     return 0;
 }

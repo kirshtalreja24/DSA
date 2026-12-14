@@ -1,11 +1,28 @@
 /*
     Binary Tree Zigzag Level Order Traversal (LeetCode 103)
 
-    Return the level order traversal, going left to right on the first level,
-    right to left on the next, and alternating after that.
+    Given the root of a binary tree, return the zigzag level order traversal of
+    its nodes' values (i.e., from left to right, then right to left for the next
+    level and alternate between).
 
     Input:  root = [3, 9, 20, null, null, 15, 7]
     Output: [[3], [20, 9], [15, 7]]
+
+    Input:  root = [1]
+    Output: [[1]]
+
+    Input:  root = []
+    Output: []
+
+    Input:  root = [1, 2, 3, 4, null, null, 5]
+    Output: [[1], [3, 2], [4, 5]]
+
+    Input:  root = [-1, -2, -3, -4, -5, -6, -7, -8]
+    Output: [[-1], [-3, -2], [-4, -5, -6, -7], [-8]]
+
+    Constraints:
+    - The number of nodes in the tree is in the range [0, 2000].
+    - -100 <= Node.val <= 100
 */
 
 #include <iostream>
@@ -80,12 +97,33 @@ vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
     return result;
 }
 
-int main() {
-    TreeNode* root = build({3, 9, 20, N, N, 15, 7});
-    for (auto& level : zigzagLevelOrder(root)) {
-        for (int x : level) cout << x << " ";
-        cout << endl;
+void print(const vector<vector<int>>& levels) {
+    cout << "[";
+    for (size_t i = 0; i < levels.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << "[";
+        for (size_t j = 0; j < levels[i].size(); j++) {
+            if (j > 0) cout << ", ";
+            cout << levels[i][j];
+        }
+        cout << "]";
     }
-    freeTree(root);
+    cout << "]" << endl;
+}
+
+int main() {
+    vector<vector<int>> inputs = {
+        {3, 9, 20, N, N, 15, 7},
+        {1},
+        {},
+        {1, 2, 3, 4, N, N, 5},
+        {-1, -2, -3, -4, -5, -6, -7, -8}
+    };
+
+    for (auto& input : inputs) {
+        TreeNode* root = build(input);
+        print(zigzagLevelOrder(root));
+        freeTree(root);
+    }
     return 0;
 }

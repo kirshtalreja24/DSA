@@ -1,15 +1,40 @@
 /*
     Vertical Order Traversal of a Binary Tree (LeetCode 987)
 
-    The root is at (row 0, col 0); a left child is at (row + 1, col - 1) and a
-    right child at (row + 1, col + 1). Return the columns from left to right,
-    each listed top to bottom. Nodes in the same row and column are sorted by value.
+    Given the root of a binary tree, calculate the vertical order traversal of
+    the binary tree.
+
+    For each node at position (row, col), its left and right children will be at
+    positions (row + 1, col - 1) and (row + 1, col + 1) respectively. The root of
+    the tree is at (0, 0).
+
+    The vertical order traversal of a binary tree is a list of top-to-bottom
+    orderings for each column index starting from the leftmost column and ending
+    on the rightmost column. There may be multiple nodes in the same row and same
+    column. In such a case, sort these nodes by their values.
+
+    Return the vertical order traversal of the binary tree.
 
     Input:  root = [3, 9, 20, null, null, 15, 7]
     Output: [[9], [3, 15], [20], [7]]
+    Explanation: column -1 has 9, column 0 has 3 then 15, column 1 has 20, column 2 has 7.
 
     Input:  root = [1, 2, 3, 4, 6, 5, 7]
     Output: [[4], [2], [1, 5, 6], [3], [7]]
+    Explanation: 5 and 6 share row 2 and column 0, so they are sorted by value.
+
+    Input:  root = [1, 2, 3, 4, 5, 6, 7]
+    Output: [[4], [2], [1, 5, 6], [3], [7]]
+
+    Input:  root = [1]
+    Output: [[1]]
+
+    Input:  root = [1, 2, null, 3]
+    Output: [[3], [2], [1]]
+
+    Constraints:
+    - The number of nodes in the tree is in the range [1, 1000].
+    - 0 <= Node.val <= 1000
 */
 
 #include <iostream>
@@ -85,22 +110,32 @@ vector<vector<int>> verticalTraversal(TreeNode* root) {
 }
 
 void print(const vector<vector<int>>& columns) {
-    for (auto& column : columns) {
-        cout << "[ ";
-        for (int x : column) cout << x << " ";
-        cout << "] ";
+    cout << "[";
+    for (size_t i = 0; i < columns.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << "[";
+        for (size_t j = 0; j < columns[i].size(); j++) {
+            if (j > 0) cout << ", ";
+            cout << columns[i][j];
+        }
+        cout << "]";
     }
-    cout << endl;
+    cout << "]" << endl;
 }
 
 int main() {
-    TreeNode* a = build({3, 9, 20, N, N, 15, 7});
-    TreeNode* b = build({1, 2, 3, 4, 6, 5, 7});
+    vector<vector<int>> inputs = {
+        {3, 9, 20, N, N, 15, 7},
+        {1, 2, 3, 4, 6, 5, 7},
+        {1, 2, 3, 4, 5, 6, 7},
+        {1},
+        {1, 2, N, 3}
+    };
 
-    print(verticalTraversal(a));
-    print(verticalTraversal(b));
-
-    freeTree(a);
-    freeTree(b);
+    for (auto& input : inputs) {
+        TreeNode* root = build(input);
+        print(verticalTraversal(root));
+        freeTree(root);
+    }
     return 0;
 }

@@ -1,11 +1,31 @@
 /*
     Generate Parentheses (LeetCode 22)
 
-    Given n pairs of parentheses, generate all combinations of well-formed
-    parentheses.
+    Given n pairs of parentheses, write a function to generate all combinations
+    of well-formed parentheses.
+
+    A string of parentheses is well-formed when every opening bracket '(' has a
+    matching closing bracket ')' that comes after it, and no closing bracket
+    appears before its matching opening bracket. The answer may be returned in
+    any order; here the combinations are listed in lexicographic order.
+
+    Constraints:
+        1 <= n <= 8
 
     Input:  n = 3
     Output: ["((()))", "(()())", "(())()", "()(())", "()()()"]
+
+    Input:  n = 1
+    Output: ["()"]
+
+    Input:  n = 2
+    Output: ["(())", "()()"]
+
+    Input:  n = 4
+    Output: ["(((())))", "((()()))", "((())())", "((()))()", "(()(()))",
+             "(()()())", "(()())()", "(())(())", "(())()()", "()((()))",
+             "()(()())", "()(())()", "()()(())", "()()()()"]
+    Explanation: There are 14 well-formed strings, the 4th Catalan number.
 */
 
 #include <iostream>
@@ -40,9 +60,20 @@ vector<string> generateParenthesis(int n) {
     return result;
 }
 
-int main() {
-    for (const string& s : generateParenthesis(3)) {
-        cout << s << endl;
+// Prints the list as ["a", "b", ...], five strings per line
+void printList(const vector<string>& list) {
+    cout << "[";
+    for (int i = 0; i < (int)list.size(); i++) {
+        if (i > 0) cout << (i % 5 == 0 ? ",\n " : ", ");
+        cout << "\"" << list[i] << "\"";
     }
+    cout << "]" << endl;
+}
+
+int main() {
+    printList(generateParenthesis(3));
+    printList(generateParenthesis(1));
+    printList(generateParenthesis(2));
+    printList(generateParenthesis(4));
     return 0;
 }

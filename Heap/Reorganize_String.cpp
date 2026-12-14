@@ -1,14 +1,35 @@
 /*
     Reorganize String (LeetCode 767)
 
-    Rearrange the characters so that no two adjacent characters are the same.
-    Return any valid arrangement, or "" if it is impossible.
+    Given a string s, rearrange the characters of s so that any two adjacent
+    characters are not the same. Every character of s must be used exactly once.
+
+    Return any possible rearrangement of s, or return "" if it is not possible.
+    Several answers can be valid; the outputs below are the ones this program prints.
+
+    Constraints:
+    - 1 <= s.length <= 500
+    - s consists of lowercase English letters.
 
     Input:  s = "aab"
     Output: "aba"
 
     Input:  s = "aaab"
     Output: ""
+    Explanation: three 'a's need at least two other characters between them, but there is only one.
+
+    Input:  s = "a"
+    Output: "a"
+
+    Input:  s = "aa"
+    Output: ""
+
+    Input:  s = "aabbcc"
+    Output: "cbacba"
+
+    Input:  s = "vvvlo"
+    Output: "vovlv"
+    Explanation: 'v' appears 3 times in 5 characters, so it must take positions 1, 3 and 5.
 */
 
 #include <iostream>
@@ -43,7 +64,8 @@ string reorganizeString(const string& s) {
 }
 
 int main() {
-    cout << "\"" << reorganizeString("aab") << "\"" << endl;
-    cout << "\"" << reorganizeString("aaab") << "\"" << endl;
+    for (string s : {"aab", "aaab", "a", "aa", "aabbcc", "vvvlo"}) {
+        cout << "\"" << reorganizeString(s) << "\"" << endl;
+    }
     return 0;
 }

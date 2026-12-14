@@ -1,14 +1,40 @@
 /*
     Median of Two Sorted Arrays (LeetCode 4)
 
-    Given two sorted arrays nums1 and nums2, return the median of the two arrays
-    combined. The overall run time should be O(log(min(m, n))).
+    Given two sorted arrays nums1 and nums2 of size m and n respectively, return
+    the median of the two sorted arrays.
+
+    The overall run time complexity should be O(log(m + n)). This solution runs in
+    O(log(min(m, n))).
+
+    Constraints:
+    nums1.length == m
+    nums2.length == n
+    0 <= m <= 1000
+    0 <= n <= 1000
+    1 <= m + n <= 2000
+    -10^6 <= nums1[i], nums2[i] <= 10^6
 
     Input:  nums1 = [1, 3], nums2 = [2]
     Output: 2.0
+    Explanation: merged array = [1, 2, 3] and median is 2.
 
     Input:  nums1 = [1, 2], nums2 = [3, 4]
     Output: 2.5
+    Explanation: merged array = [1, 2, 3, 4] and median is (2 + 3) / 2 = 2.5.
+
+    Input:  nums1 = [0, 0], nums2 = [0, 0]
+    Output: 0.0
+
+    Input:  nums1 = [], nums2 = [1]
+    Output: 1.0
+    Explanation: one array is empty.
+
+    Input:  nums1 = [2], nums2 = []
+    Output: 2.0
+
+    Input:  nums1 = [1, 2], nums2 = [3, 4, 5]
+    Output: 3.0
 */
 
 #include <iostream>
@@ -54,5 +80,9 @@ int main() {
     cout.precision(1);
     cout << findMedianSortedArrays({1, 3}, {2}) << endl;
     cout << findMedianSortedArrays({1, 2}, {3, 4}) << endl;
+    cout << findMedianSortedArrays({0, 0}, {0, 0}) << endl;
+    cout << findMedianSortedArrays({}, {1}) << endl;
+    cout << findMedianSortedArrays({2}, {}) << endl;
+    cout << findMedianSortedArrays({1, 2}, {3, 4, 5}) << endl;
     return 0;
 }

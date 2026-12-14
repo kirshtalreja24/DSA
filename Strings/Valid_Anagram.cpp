@@ -1,14 +1,34 @@
 /*
     Valid Anagram (LeetCode 242)
 
-    Return true if t is an anagram of s (same letters with the same counts).
-    Both strings contain lowercase English letters.
+    Given two strings s and t, return true if t is an anagram of s, and false
+    otherwise.
+
+    An anagram is a word or phrase formed by rearranging the letters of a
+    different word or phrase, using all the original letters exactly once.
+    So t is an anagram of s when both contain the same letters with the same
+    counts.
+
+    Constraints:
+    1 <= s.length, t.length <= 5 * 10^4
+    s and t consist of lowercase English letters.
 
     Input:  s = "anagram", t = "nagaram"
     Output: true
 
     Input:  s = "rat", t = "car"
     Output: false
+
+    Input:  s = "a", t = "a"
+    Output: true
+
+    Input:  s = "ab", t = "a"
+    Output: false
+    Explanation: The lengths differ, so the letter counts cannot match.
+
+    Input:  s = "aacc", t = "ccac"
+    Output: false
+    Explanation: s has two 'a's and two 'c's, t has one 'a' and three 'c's.
 */
 
 #include <iostream>
@@ -35,5 +55,8 @@ int main() {
     cout << boolalpha;
     cout << isAnagram("anagram", "nagaram") << endl;
     cout << isAnagram("rat", "car") << endl;
+    cout << isAnagram("a", "a") << endl;
+    cout << isAnagram("ab", "a") << endl;
+    cout << isAnagram("aacc", "ccac") << endl;
     return 0;
 }

@@ -1,10 +1,39 @@
 /*
     Sort Colors (LeetCode 75)
 
-    The array contains only 0s, 1s and 2s. Sort it in place in one pass without
-    using a library sort.
+    Given an array nums with n objects colored red, white or blue, sort them in
+    place so that objects of the same color are adjacent, with the colors in the
+    order red, white and blue.
+
+    The integers 0, 1 and 2 represent red, white and blue respectively.
+    You must solve this problem without using the library's sort function.
+
+    Follow-up: can you come up with a one-pass algorithm using only constant
+    extra space?
+
+    Constraints:
+        n == nums.length
+        1 <= n <= 300
+        nums[i] is either 0, 1 or 2
 
     Input:  nums = [2, 0, 2, 1, 1, 0]
+    Output: [0, 0, 1, 1, 2, 2]
+
+    Input:  nums = [2, 0, 1]
+    Output: [0, 1, 2]
+
+    Input:  nums = [0]
+    Output: [0]
+
+    Input:  nums = [1, 1, 1]
+    Output: [1, 1, 1]
+    Explanation: all elements have the same color, so nothing moves.
+
+    Input:  nums = [2, 2, 0, 0]
+    Output: [0, 0, 2, 2]
+    Explanation: there are no 1s; the 0s and 2s still end up in order.
+
+    Input:  nums = [2, 1, 0, 2, 1, 0]
     Output: [0, 0, 1, 1, 2, 2]
 */
 
@@ -28,10 +57,24 @@ void sortColors(vector<int>& nums) {
 }
 
 int main() {
-    vector<int> nums = {2, 0, 2, 1, 1, 0};
-    sortColors(nums);
+    vector<vector<int>> tests = {
+        {2, 0, 2, 1, 1, 0},
+        {2, 0, 1},
+        {0},
+        {1, 1, 1},
+        {2, 2, 0, 0},
+        {2, 1, 0, 2, 1, 0}
+    };
 
-    for (int x : nums) cout << x << " ";
-    cout << endl;
+    for (auto& nums : tests) {
+        sortColors(nums);
+
+        cout << "[";
+        for (int i = 0; i < (int)nums.size(); i++) {
+            if (i > 0) cout << ", ";
+            cout << nums[i];
+        }
+        cout << "]" << endl;
+    }
     return 0;
 }

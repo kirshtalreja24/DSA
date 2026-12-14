@@ -1,12 +1,38 @@
 /*
     Add Two Numbers (LeetCode 2)
 
-    Two non-negative numbers are stored as linked lists with their digits in
-    reverse order. Add them and return the sum as a linked list in the same form.
+    You are given two non-empty linked lists representing two non-negative
+    integers. The digits are stored in reverse order, and each of their nodes
+    contains a single digit. Add the two numbers and return the sum as a linked
+    list, also with its digits in reverse order.
+
+    You may assume the two numbers do not contain any leading zero, except the
+    number 0 itself.
+
+    Constraints:
+      - The number of nodes in each linked list is in the range [1, 100].
+      - 0 <= Node.val <= 9
+      - It is guaranteed that each list represents a number that does not have
+        leading zeros.
 
     Input:  l1 = [2, 4, 3], l2 = [5, 6, 4]
     Output: [7, 0, 8]
-    (342 + 465 = 807)
+    Explanation: 342 + 465 = 807
+
+    Input:  l1 = [0], l2 = [0]
+    Output: [0]
+
+    Input:  l1 = [9, 9, 9, 9, 9, 9, 9], l2 = [9, 9, 9, 9]
+    Output: [8, 9, 9, 9, 0, 0, 0, 1]
+    Explanation: 9999999 + 9999 = 10009998
+
+    Input:  l1 = [5], l2 = [5]
+    Output: [0, 1]
+    Explanation: 5 + 5 = 10, the carry at the end creates a new node
+
+    Input:  l1 = [1, 8], l2 = [0]
+    Output: [1, 8]
+    Explanation: 81 + 0 = 81, the lists have different lengths
 */
 
 #include <iostream>
@@ -30,8 +56,9 @@ ListNode* build(const vector<int>& values) {
 }
 
 void print(ListNode* head) {
-    for (; head; head = head->next) cout << head->val << " ";
-    cout << endl;
+    cout << "[";
+    for (; head; head = head->next) cout << head->val << (head->next ? ", " : "");
+    cout << "]" << endl;
 }
 
 void freeList(ListNode* head) {
@@ -65,9 +92,10 @@ ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
     return dummy.next;
 }
 
-int main() {
-    ListNode* l1 = build({2, 4, 3});
-    ListNode* l2 = build({5, 6, 4});
+// Builds both lists, prints their sum and frees all three lists
+void run(const vector<int>& a, const vector<int>& b) {
+    ListNode* l1 = build(a);
+    ListNode* l2 = build(b);
 
     ListNode* sum = addTwoNumbers(l1, l2);
     print(sum);
@@ -75,5 +103,13 @@ int main() {
     freeList(l1);
     freeList(l2);
     freeList(sum);
+}
+
+int main() {
+    run({2, 4, 3}, {5, 6, 4});
+    run({0}, {0});
+    run({9, 9, 9, 9, 9, 9, 9}, {9, 9, 9, 9});
+    run({5}, {5});
+    run({1, 8}, {0});
     return 0;
 }

@@ -1,10 +1,41 @@
 /*
     Rabin-Karp Pattern Searching
 
-    Return every index where pattern occurs in text, using a rolling hash.
+    Given two strings text and pattern, return every index i (0-based) such
+    that the substring of text that starts at i and has the length of pattern
+    is equal to pattern. Indices are returned in increasing order, and
+    occurrences may overlap. If pattern does not occur, or is longer than
+    text, return an empty list.
+
+    Rabin-Karp keeps a rolling hash of the current window of text, so moving
+    the window one step costs O(1). Only windows whose hash equals the hash of
+    pattern are compared character by character.
+
+    Constraints:
+    1 <= text.length <= 10^5
+    1 <= pattern.length <= 10^5
+    text and pattern consist of ASCII characters.
 
     Input:  text = "AABAACAADAABAABA", pattern = "AABA"
-    Output: 0 9 12
+    Output: [0, 9, 12]
+
+    Input:  text = "geeksforgeeks", pattern = "geek"
+    Output: [0, 8]
+
+    Input:  text = "AAAAA", pattern = "AA"
+    Output: [0, 1, 2, 3]
+    Explanation: Overlapping occurrences are all reported.
+
+    Input:  text = "abc", pattern = "abc"
+    Output: [0]
+
+    Input:  text = "abcde", pattern = "xyz"
+    Output: []
+    Explanation: The pattern does not occur in the text.
+
+    Input:  text = "ab", pattern = "abc"
+    Output: []
+    Explanation: The pattern is longer than the text.
 */
 
 #include <iostream>
@@ -41,8 +72,22 @@ vector<int> rabinKarp(const string& text, const string& pattern) {
     return result;
 }
 
+// Prints the indices as [a, b, c]
+void printIndices(const vector<int>& indices) {
+    cout << "[";
+    for (int i = 0; i < (int)indices.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << indices[i];
+    }
+    cout << "]" << endl;
+}
+
 int main() {
-    for (int i : rabinKarp("AABAACAADAABAABA", "AABA")) cout << i << " ";
-    cout << endl;
+    printIndices(rabinKarp("AABAACAADAABAABA", "AABA"));
+    printIndices(rabinKarp("geeksforgeeks", "geek"));
+    printIndices(rabinKarp("AAAAA", "AA"));
+    printIndices(rabinKarp("abc", "abc"));
+    printIndices(rabinKarp("abcde", "xyz"));
+    printIndices(rabinKarp("ab", "abc"));
     return 0;
 }

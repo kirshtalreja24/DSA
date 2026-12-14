@@ -1,13 +1,26 @@
 /*
     Same Tree (LeetCode 100) and Symmetric Tree (LeetCode 101)
 
-    Same Tree: return true if two trees have the same structure and values.
+    Same Tree: given the roots of two binary trees p and q, check if they are
+    the same or not. Two binary trees are considered the same if they are
+    structurally identical, and the nodes have the same value.
         Input:  p = [1, 2, 3], q = [1, 2, 3]       Output: true
         Input:  p = [1, 2], q = [1, null, 2]       Output: false
+        Input:  p = [1, 2, 1], q = [1, 1, 2]       Output: false
+        Input:  p = [], q = []                     Output: true
+        Explanation: two empty trees are the same.
 
-    Symmetric Tree: return true if the tree is a mirror of itself.
+    Symmetric Tree: given the root of a binary tree, check whether it is a
+    mirror of itself (i.e., symmetric around its center).
         Input:  root = [1, 2, 2, 3, 4, 4, 3]             Output: true
         Input:  root = [1, 2, 2, null, 3, null, 3]       Output: false
+        Input:  root = [1]                               Output: true
+
+    Constraints:
+    - Same Tree: the number of nodes in both trees is in the range [0, 100],
+      and -10^4 <= Node.val <= 10^4.
+    - Symmetric Tree: the number of nodes in the tree is in the range [1, 1000],
+      and -100 <= Node.val <= 100.
 */
 
 #include <iostream>
@@ -73,19 +86,22 @@ bool isSymmetric(TreeNode* root) {
 }
 
 int main() {
-    TreeNode* p1 = build({1, 2, 3});
-    TreeNode* q1 = build({1, 2, 3});
-    TreeNode* p2 = build({1, 2});
-    TreeNode* q2 = build({1, N, 2});
-    TreeNode* s1 = build({1, 2, 2, 3, 4, 4, 3});
-    TreeNode* s2 = build({1, 2, 2, N, 3, N, 3});
+    vector<vector<int>> pInputs = {{1, 2, 3}, {1, 2}, {1, 2, 1}, {}};
+    vector<vector<int>> qInputs = {{1, 2, 3}, {1, N, 2}, {1, 1, 2}, {}};
+    vector<vector<int>> symInputs = {{1, 2, 2, 3, 4, 4, 3}, {1, 2, 2, N, 3, N, 3}, {1}};
 
     cout << boolalpha;
-    cout << isSameTree(p1, q1) << endl;
-    cout << isSameTree(p2, q2) << endl;
-    cout << isSymmetric(s1) << endl;
-    cout << isSymmetric(s2) << endl;
-
-    for (TreeNode* t : {p1, q1, p2, q2, s1, s2}) freeTree(t);
+    for (size_t i = 0; i < pInputs.size(); i++) {
+        TreeNode* p = build(pInputs[i]);
+        TreeNode* q = build(qInputs[i]);
+        cout << isSameTree(p, q) << endl;
+        freeTree(p);
+        freeTree(q);
+    }
+    for (auto& input : symInputs) {
+        TreeNode* root = build(input);
+        cout << isSymmetric(root) << endl;
+        freeTree(root);
+    }
     return 0;
 }

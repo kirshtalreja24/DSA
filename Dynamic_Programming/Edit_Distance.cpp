@@ -1,15 +1,45 @@
 /*
     Edit Distance (LeetCode 72)
 
-    Return the minimum number of operations (insert, delete or replace a
-    character) needed to convert word1 into word2.
+    Given two strings word1 and word2, return the minimum number of operations
+    required to convert word1 to word2.
+
+    You have the following three operations permitted on a word:
+        - Insert a character
+        - Delete a character
+        - Replace a character
+
+    Constraints:
+        0 <= word1.length, word2.length <= 500
+        word1 and word2 consist of lowercase English letters.
 
     Input:  word1 = "horse", word2 = "ros"
     Output: 3
-    (horse -> rorse -> rose -> ros)
+    Explanation: horse -> rorse (replace 'h' with 'r')
+                 rorse -> rose  (remove 'r')
+                 rose  -> ros   (remove 'e')
 
     Input:  word1 = "intention", word2 = "execution"
     Output: 5
+    Explanation: intention -> inention (remove 't')
+                 inention  -> enention (replace 'i' with 'e')
+                 enention  -> exention (replace 'n' with 'x')
+                 exention  -> exection (replace 'n' with 'c')
+                 exection  -> execution (insert 'u')
+
+    Input:  word1 = "", word2 = "abc"
+    Output: 3
+    Explanation: insert 'a', 'b' and 'c'.
+
+    Input:  word1 = "abc", word2 = "abc"
+    Output: 0
+
+    Input:  word1 = "", word2 = ""
+    Output: 0
+
+    Input:  word1 = "abc", word2 = "xyz"
+    Output: 3
+    Explanation: replace every character.
 */
 
 #include <iostream>
@@ -41,5 +71,9 @@ int minDistance(const string& a, const string& b) {
 int main() {
     cout << minDistance("horse", "ros") << endl;
     cout << minDistance("intention", "execution") << endl;
+    cout << minDistance("", "abc") << endl;
+    cout << minDistance("abc", "abc") << endl;
+    cout << minDistance("", "") << endl;
+    cout << minDistance("abc", "xyz") << endl;
     return 0;
 }

@@ -1,15 +1,42 @@
 /*
     Network Delay Time (LeetCode 743)
 
-    times[i] = (u, v, w) means a signal takes w time to go from node u to node v.
-    A signal is sent from node k. Return the time until all n nodes receive it,
-    or -1 if some node never does. Nodes are numbered 1 to n.
+    You are given a network of n nodes, labeled from 1 to n. You are also given
+    times, a list of travel times as directed edges times[i] = (u_i, v_i, w_i),
+    where u_i is the source node, v_i is the target node, and w_i is the time it
+    takes for a signal to travel from source to target.
+
+    We will send a signal from a given node k. Return the minimum time it takes
+    for all the n nodes to receive the signal. If it is impossible for all the
+    n nodes to receive the signal, return -1.
+
+    Constraints:
+        1 <= k <= n <= 100
+        1 <= times.length <= 6000
+        times[i].length == 3
+        1 <= u_i, v_i <= n
+        u_i != v_i
+        0 <= w_i <= 100
+        All the pairs (u_i, v_i) are unique (no multiple edges).
 
     Input:  times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2
     Output: 2
+    Explanation: Node 4 is the last to receive the signal, at time 1 + 1 = 2.
+
+    Input:  times = [[1, 2, 1]], n = 2, k = 1
+    Output: 1
 
     Input:  times = [[1, 2, 1]], n = 2, k = 2
     Output: -1
+    Explanation: The only edge leaves node 1, so the signal never leaves node 2.
+
+    Input:  times = [[1, 2, 1], [2, 3, 2], [1, 3, 4]], n = 3, k = 1
+    Output: 3
+    Explanation: 1 -> 2 -> 3 takes 3, faster than the direct edge (4).
+
+    Input:  times = [[1, 2, 1]], n = 3, k = 1
+    Output: -1
+    Explanation: Node 3 has no incoming edge, so it is never reached.
 */
 
 #include <iostream>
@@ -49,6 +76,9 @@ int networkDelayTime(const vector<vector<int>>& times, int n, int k) {
 
 int main() {
     cout << networkDelayTime({{2, 1, 1}, {2, 3, 1}, {3, 4, 1}}, 4, 2) << endl;
+    cout << networkDelayTime({{1, 2, 1}}, 2, 1) << endl;
     cout << networkDelayTime({{1, 2, 1}}, 2, 2) << endl;
+    cout << networkDelayTime({{1, 2, 1}, {2, 3, 2}, {1, 3, 4}}, 3, 1) << endl;
+    cout << networkDelayTime({{1, 2, 1}}, 3, 1) << endl;
     return 0;
 }
