@@ -1,0 +1,35 @@
+# Data Structures and Algorithms in C++
+
+Clean, runnable C++ implementations of common data structures and algorithms, organized by topic. Every file has its own `main()` with an example, so you can compile and run any file on its own.
+
+## Topics
+
+| Folder | What's inside |
+|---|---|
+| [Basics](Basics) | Star patterns, Kadane's algorithm, fixed-size sliding window, time complexity notes |
+| [Math](Math) | Prime factorization, Sieve of Eratosthenes, GCD, modular exponentiation |
+| [Recursion](Recursion) | Array reversal, palindrome check, subsequences with a given sum, binary strings, grid paths |
+| [Backtracking](Backtracking) | Subsets, permutations, N-Queens, Sudoku solver |
+| [Searching](Searching) | Binary search, lower/upper bound, search in a rotated array, interpolation search |
+| [Sorting](Sorting) | Selection, bubble, insertion, merge, quick, shell, counting and radix sort, plus sorting a linked list |
+| [Strings](Strings) | Brute-force and KMP pattern searching |
+| [Linked_List](Linked_List) | Singly, doubly and doubly circular linked lists, palindrome check, sorted reservation list |
+| [Stack](Stack) | Array stack, next greater/smaller element, valid parentheses, stack recursion, infix to postfix/prefix |
+| [Queue](Queue) | Array queue, circular queue, queue reversal, first non-repeating character |
+| [Hashing](Hashing) | Separate chaining, linear probing, double hashing, rehashing |
+| [Heap](Heap) | Max/min heap, heapify, delete by value, heap sort |
+| [Trees](Trees) | Traversals (recursive and iterative), tree properties, tree construction, BST operations, AVL tree |
+| [Graphs](Graphs) | BFS/DFS, cycle detection, topological sort, Dijkstra, Bellman-Ford, Prim, Kruskal, DSU, bridges, articulation points, Kosaraju's SCC |
+| [Dynamic_Programming](Dynamic_Programming) | Fibonacci with recursion, memoization and tabulation |
+| [STL](STL) | STL containers, lambda functions, custom comparators |
+
+## How to run
+
+You need a C++14 (or newer) compiler, such as g++.
+
+```bash
+g++ -std=c++14 Sorting/Sorting_Algorithms.cpp -o sorting
+./sorting
+```
+
+A few programs are interactive and read input from the keyboard: `Linked_List/Palindrome_Linked_List.cpp`, `Linked_List/Airline_Reservation_Sorted_List.cpp` and `Trees/BST_Insert_Search_Menu.cpp`.
